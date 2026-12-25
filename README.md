@@ -41,7 +41,7 @@ Pilih **satu** kategori yang sesuai:
 
 - **Teknologi frontend:** HTML5, CSS3 (modular tokens & responsive layout), JavaScript, **React 18.3.1**, **React DOM 18.3.1**, mesin render 3D **HTML5 Canvas** kustom, **WebRTC** (`MediaStream`), **BroadcastChannel**, dan **esbuild 0.25.12** (build JSX ke bundel klien).
 - **Sumber data:** Data simulasi & penyimpanan lokal persisten di browser menggunakan `localStorage` (kunci `bloomora-v1`) dan `IndexedDB` (basis data `bloomora-reports` untuk lampiran berkas), tanpa ketergantungan backend.
-- **Hosting:** [Nama layanan hosting, mis. Vercel / Netlify / GitHub Pages]
+- **Hosting:** Vercel
 
 ## 5. Alur Pengguna
 
