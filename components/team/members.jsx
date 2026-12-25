@@ -153,16 +153,8 @@ function profile() {
         <div className="fill">
           <h2>{esc(me.name)}</h2>
           <b>
-            Lv. {1 + Math.floor(me.xp / 100)} · {me.xp} XP
+            Lv. {1 + Math.floor(me.xp / 100)} · {me.xp} XP · {coin} {me.gold}
           </b>
-          {missionIsland() ? (
-            ''
-          ) : (
-            <>
-              {' '}
-              · {coin} {me.gold}
-            </>
-          )}
         </div>
         {icon('member:' + p.active, 'Pencil', t('Edit profil', 'Edit profile'))}
       </div>

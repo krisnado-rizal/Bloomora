@@ -131,11 +131,13 @@ function modal(title, content, cls = '') {
   if (!doc.open) doc.showModal()
   else doc.querySelector('button')?.focus()
   doc.scrollTop = 0
+  syncDemoGuide()
 }
 function closeModal() {
   disposeVoice()
   doc.close()
   game = null
+  syncDemoGuide()
 }
 function field(name, label, value = '', type = 'text', limit = 36) {
   return (
@@ -184,4 +186,138 @@ function form(action, html, saveText = t('Simpan', 'Save'), extra = '') {
 }
 function celebrate() {
   BloomoraUI.confetti()
+}
+
+function DemoCoach() {
+  const info = typeof currentDemoStep === 'function' ? currentDemoStep() : null
+  if (!info) return null
+  if (demoGuide.minimized)
+    return (
+      <div className="demoCoach mini" role="region" aria-label={t('Panduan demo', 'Demo guide')}>
+        {btn(
+          'demoGuide:toggle',
+          <>
+            {I('Play', 14)}
+            <b>
+              {t('Panduan Demo', 'Demo Guide')} · {info.step}/{info.total}
+            </b>
+          </>,
+          'demoPill',
+        )}
+        {icon('demoGuide:stop', 'X', t('Keluar mode demo', 'Exit demo mode'), 'demoClose')}
+      </div>
+    )
+  const pct = Math.round((info.step / info.total) * 100)
+  return (
+    <div className="demoCoach" role="region" aria-label={t('Panduan demo', 'Demo guide')}>
+      <div className="demoCoachTop">
+        <span className="demoTag">
+          {I('Play', 13)}
+          {t('Mode Demo', 'Demo Mode')} · {info.step}/{info.total}
+        </span>
+        <div className="demoBtns">
+          {icon('demoGuide:toggle', 'Minus', t('Perkecil panduan', 'Minimize guide'), 'demoClose')}
+          {icon('demoGuide:stop', 'X', t('Keluar mode demo', 'Exit demo mode'), 'demoClose')}
+        </div>
+      </div>
+      {progress(pct, 'demoBar')}
+      <b>{info.title}</b>
+      <p>{info.hint}</p>
+      {portOpen ? (
+        <div className="demoFoot">
+          {btn(
+            'demoGuide:skip',
+            <>
+              {I('ArrowRight', 14)}
+              {t('Lompat ke pulau siap pakai', 'Jump to ready island')}
+            </>,
+            'demoSkip',
+          )}
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function syncDemoGuide() {
+  if (typeof BloomoraUI?.demoCoach !== 'function') return
+  if (typeof demoGuide === 'undefined' || !demoGuide.active) {
+    BloomoraUI.demoCoach(null)
+    return
+  }
+  const parent = doc?.open ? doc : $('#app') || document.body
+  const node = BloomoraUI.demoCoach(<DemoCoach />, parent)
+  if (node?.showPopover) {
+    try {
+      if (node.matches(':popover-open')) node.hidePopover()
+      node.showPopover()
+    } catch {}
+  }
+}
+
+function FilterSelect({ id, iconName, value, options: items, label, onSelect }) {
+  const [open, setOpen] = BloomoraUI.useState(false)
+  const current =
+    items.find(([v]) => String(v) === String(value)) || items[0] || ['', '']
+  BloomoraUI.useEffect(() => {
+    if (!open) return
+    const close = (e) => {
+      if (e.type === 'keydown' && e.key !== 'Escape') return
+      if (
+        e.type === 'pointerdown' &&
+        e.target.closest?.('[data-dd="' + id + '"]')
+      )
+        return
+      setOpen(false)
+    }
+    document.addEventListener('pointerdown', close)
+    window.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('pointerdown', close)
+      window.removeEventListener('keydown', close)
+    }
+  }, [open, id])
+  return (
+    <div className={'ddWrap' + (open ? ' isOpen' : '')} data-dd={id}>
+      <button
+        type="button"
+        id={id}
+        className="ddTrigger"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={label}
+        onClick={() => setOpen(!open)}
+      >
+        {iconName ? <span className="ddLead">{I(iconName, 16)}</span> : null}
+        <span className="ddLabel">{current[1]}</span>
+        <span className="ddCaret">{I('ChevronDown', 16)}</span>
+      </button>
+      {open ? (
+        <div className="ddMenu" role="listbox" aria-label={label}>
+          {items.map(([v, text, dot]) => {
+            const selected = String(v) === String(value)
+            return (
+              <button
+                key={String(v)}
+                type="button"
+                role="option"
+                aria-selected={selected}
+                className={'ddOption' + (selected ? ' selected' : '')}
+                onClick={() => {
+                  setOpen(false)
+                  onSelect(v)
+                }}
+              >
+                {dot ? <i className={'ddDot ' + dot} aria-hidden="true" /> : null}
+                <span className="ddOptText">{text}</span>
+                {selected ? (
+                  <span className="ddCheck">{I('Check', 15)}</span>
+                ) : null}
+              </button>
+            )
+          })}
+        </div>
+      ) : null}
+    </div>
+  )
 }

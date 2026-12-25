@@ -489,10 +489,36 @@ class Boundary extends React.Component {
 }
 function BasicCall({ s }) {
   const { channel, project, meeting, guest } = s
+  const [ending, setEnding] = useState(false)
   if (!channel.connected)
     return <p>{t('Menghubungkan ke kru…', 'Connecting to crew…')}</p>
   const { mesh } = channel,
     { members, active, lead } = project
+  const canEnd = !guest && active === lead
+  if (ending && canEnd)
+    return (
+      <div id="voiceBasic" className="callEnd">
+        <h3>
+          {t('Akhiri rapat untuk semua?', 'End meeting for everyone?')}
+        </h3>
+        <div className="callBar">
+          <button
+            type="button"
+            className="soft"
+            onClick={() => setEnding(false)}
+          >
+            {t('Batal', 'Cancel')}
+          </button>
+          <button
+            type="button"
+            className="callRed"
+            onClick={() => s.finish('')}
+          >
+            {t('Akhiri untuk semua', 'End for everyone')}
+          </button>
+        </div>
+      </div>
+    )
   return (
     <div id="voiceBasic">
       <h3>
@@ -565,20 +591,14 @@ function BasicCall({ s }) {
         </button>
       </form>
       <div className="callBar">
-        <button className="soft" onClick={s.leave}>
+        <button type="button" className="soft" onClick={s.leave}>
           {t('Keluar', 'Leave')}
         </button>
-        {!guest && active === lead && (
+        {canEnd && (
           <button
+            type="button"
             className="callRed"
-            onClick={() => {
-              if (
-                confirm(
-                  t('Akhiri rapat untuk semua?', 'End meeting for everyone?'),
-                )
-              )
-                s.finish('')
-            }}
+            onClick={() => setEnding(true)}
           >
             {t('Akhiri rapat', 'End meeting')}
           </button>

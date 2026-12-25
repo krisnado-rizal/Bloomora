@@ -76,6 +76,72 @@ run(
   'journey=null; p.voyage=6; p.reach=40; migrate(); p.built.fill(2); World.sync()',
 )
 draw()
+
+// Smooth camera follow: Soft zone mode (gradual pan, zero re-bake inside overscan)
+run(`
+  db.cam = 'zone'
+  World.control('in')
+  World.control('in')
+`)
+draw()
+const initialCam = run('World.cameraState()')
+run('World.location().x += 11')
+draw()
+const midZoneCam = run('World.cameraState()')
+assert(
+  midZoneCam.targetFocusX > initialCam.focusX + 0.5,
+  'Soft zone should shift camera target when player nears edge',
+)
+assert(
+  midZoneCam.focusX > initialCam.focusX &&
+    midZoneCam.focusX < midZoneCam.targetFocusX,
+  'Soft zone should interpolate smoothly rather than snapping in 1 frame',
+)
+assert.equal(
+  midZoneCam.bakedX,
+  initialCam.bakedX,
+  'Panning within overscan should reuse cached static buffer without re-bake',
+)
+for (let i = 0; i < 18; i++) draw()
+const settledZoneCam = run('World.cameraState()')
+assert(
+  Math.abs(settledZoneCam.focusX - settledZoneCam.targetFocusX) < 0.05,
+  'Camera should settle smoothly onto target focus',
+)
+
+// Smooth camera follow: Always-centered mode + overscan re-bake boundary
+run(`
+  db.cam = 'center'
+  World.followNow()
+`)
+for (let i = 0; i < 18; i++) draw()
+const beforeCenterCam = run('World.cameraState()')
+assert(
+  Math.abs(beforeCenterCam.focusX - beforeCenterCam.targetFocusX) < 0.05,
+  'Always-centered mode should center on player after switching modes',
+)
+run('World.location().x -= 2.5')
+draw()
+const stepCenterCam = run('World.cameraState()')
+assert(
+  stepCenterCam.targetFocusX < beforeCenterCam.targetFocusX - 0.5,
+  'Always-centered mode should immediately track even small movements',
+)
+assert(
+  stepCenterCam.focusX < beforeCenterCam.focusX &&
+    stepCenterCam.focusX > stepCenterCam.targetFocusX,
+  'Always-centered mode should glide smoothly across frames',
+)
+// Walk far across the island to verify seamless overscan re-bake
+run('World.location().x -= 24')
+for (let i = 0; i < 20; i++) draw()
+const rebakedCam = run('World.cameraState()')
+assert.notEqual(
+  rebakedCam.bakedX,
+  beforeCenterCam.bakedX,
+  'Panning past overscan margin should seamlessly re-bake static buffer',
+)
+
 console.log(
-  'OK  ' + frames + ' frame pulau, kapal, karakter, perbaikan dan pelayaran',
+  'OK  ' + frames + ' frame pulau, kapal, karakter, perbaikan, pelayaran dan kamera halus',
 )

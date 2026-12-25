@@ -388,7 +388,9 @@ function AssignmentForm({ task: a, taskId, source, initialPart }) {
               'For example, draft the presentation',
             )}
             defaultValue={esc(
-              a?.title ?? source?.decision.split('\n')[0].slice(0, 80),
+              a?.title ??
+                source?.decision.split('\n')[0].slice(0, 80) ??
+                demoFill('taskTitle', part),
             )}
           />
         </label>
@@ -431,7 +433,7 @@ function AssignmentForm({ task: a, taskId, source, initialPart }) {
               type="date"
               required
               name="d"
-              defaultValue={a?.d || date(1)}
+              defaultValue={a?.d || demoFill('taskDate') || date(1)}
             />
           </label>
           <label>
@@ -440,7 +442,7 @@ function AssignmentForm({ task: a, taskId, source, initialPart }) {
               required
               type="time"
               name="clock"
-              defaultValue={a?.clock || '17:00'}
+              defaultValue={a?.clock || demoFill('taskClock') || '17:00'}
             />
           </label>
         </div>
@@ -494,7 +496,11 @@ function AssignmentForm({ task: a, taskId, source, initialPart }) {
             rows={2}
             name="note"
             maxLength={800}
-            defaultValue={esc(a?.note ?? source?.decision.slice(0, 800))}
+            defaultValue={esc(
+              a?.note ??
+                source?.decision.slice(0, 800) ??
+                demoFill('taskNote', part),
+            )}
           />
         </label>
         <div className="orderOptions">

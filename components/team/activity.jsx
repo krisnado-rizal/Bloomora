@@ -1,28 +1,32 @@
 function tools() {
+  const memberItems = [
+    ['-1', t('Semua anggota', 'All members')],
+    ...p.members.map((m, i) => [String(i), esc(m.name)]),
+  ]
   return (
     <>
       <div className="tools">
-        <label>
-          {I('Search', 18)}
+        <label className="searchBox">
+          {I('Search', 17)}
           <input
             id="search"
             type="search"
-            placeholder={t('Cari', 'Search') + '…'}
+            placeholder={t('Cari tugas atau aktivitas', 'Search tasks or activity') + '…'}
             aria-label={t('Cari', 'Search')}
             defaultValue={esc(query)}
           />
         </label>
-        <select
-          defaultValue={who}
+        <FilterSelect
           id="who"
-          aria-label={t('Anggota', 'Members')}
-        >
-          <option value="-1">{t('Semua anggota', 'All members')}</option>
-          {options(
-            p.members.map((m) => m.name),
-            who,
-          )}
-        </select>
+          iconName="Users"
+          value={String(who)}
+          label={t('Filter anggota', 'Filter by member')}
+          options={memberItems}
+          onSelect={(val) => {
+            who = +val
+            render()
+          }}
+        />
       </div>
     </>
   )

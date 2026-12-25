@@ -132,9 +132,23 @@ function run() {
     )
     customOrder('new')
     missionDock()
+    shop()
     profile()
     guide()
-    settings()
+    importBackupModal()
+    confirmResetModal()
+    demoGuide.active = true
+    demoGuide.minimized = false
+    check(h(DemoCoach))
+    demoGuide.minimized = true
+    check(h(DemoCoach))
+    demoGuide.active = false
+    demoGuide.minimized = false
+    for (const tab of ['prefs', 'voyage', 'guide']) {
+      settingsTab = tab
+      settings()
+    }
+    settingsTab = 'prefs'
     review()
     for (const a of p.tasks) {
       p.active = a.m

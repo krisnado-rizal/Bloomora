@@ -21,7 +21,7 @@ function portAction(k, b) {
   if (k === "resume") {
     modal(
       t("Perjalanan tersimpan", "Saved journeys"),
-      viewList(
+      /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, viewList(
         db.projects.map(
           (v, i) => btn(
             "port:load:" + i,
@@ -29,7 +29,11 @@ function portAction(k, b) {
             "pick"
           )
         ).reverse()
-      )
+      ), btn(
+        "port:import",
+        /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Upload", 17), t("Impor cadangan (JSON)", "Import backup (JSON)")),
+        "more"
+      ))
     );
     return;
   }
@@ -137,7 +141,11 @@ function drawPort() {
         "port:friends",
         /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, sailIcon(25), dockRoom(net.current) ? t("Lanjut ke ruang", "Return to room") : t("Petualangan baru", "New adventure")),
         "castOff"
-      ), savedTrips(), /* @__PURE__ */ BloomoraUI.h("div", { className: "portLinks" }, net.current ? btn(
+      ), savedTrips(), btn(
+        "port:demo",
+        /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Play", 18), t("Mode demo terpandu", "Guided demo mode")),
+        "demoLaunch"
+      ), /* @__PURE__ */ BloomoraUI.h("div", { className: "portLinks" }, net.current ? btn(
         "social:people",
         /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Users", 18), t("Teman", "Friends"), mailBadge(net.current)),
         "portHelp"
@@ -147,12 +155,14 @@ function drawPort() {
         "portHelp"
       ))))
     );
+    syncDemoGuide();
     return;
   }
   BloomoraUI.show(
     "manifest",
     /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "paperChart book" }, /* @__PURE__ */ BloomoraUI.h("i", { className: "tack left" }), /* @__PURE__ */ BloomoraUI.h("i", { className: "tack right" }), /* @__PURE__ */ BloomoraUI.h(CrewHub, null)))
   );
+  syncDemoGuide();
 }
 function readDraft() {
   const el = port.querySelector('[name="playerName"]');
@@ -197,6 +207,8 @@ function showHelp() {
 }
 function roomAction(k, b) {
   if (k === "help") return showHelp();
+  if (k === "demo") return startGuidedDemo();
+  if (k === "import") return importBackupModal();
   if (k === "sound" || k === "language" || k === "movie") {
     if (k === "sound") {
       db.mute = !db.mute;

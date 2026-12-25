@@ -2,6 +2,7 @@ function CrewRoom() {
   const r = hubRoom(),
     v = shipFor(r),
     joined = joinedCrew(r)
+  if (!r && !hub.roomName && demoGuide?.active) hub.roomName = demoFill('room')
   const all = palsOf(hub.user).filter((u) => !onboard(v, u))
   const waiting = all.filter((u) => waitingFor(r, u.id))
   const ready = all.filter((u) => !guestIn(r, u.id))

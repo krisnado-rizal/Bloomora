@@ -51,6 +51,9 @@
     0 4px 0 #6e3d1c,
     inset 0 2px 2px #fffbe2,
     0 8px 12px #35311c36;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
 }
 .titleActions .castOff {
   font-size: 20px;
@@ -62,6 +65,7 @@
     0 3px 0 5px #824827;
 }
 .titleActions .resumeCrew,
+.titleActions .resumeCrew:hover,
 .portHelp,
 .portHelp:hover {
   background: var(--chart);
@@ -71,6 +75,11 @@
   font-weight: 900;
   width: 100%;
   margin: 2px auto;
+}
+.titleActions .resumeCrew,
+.titleActions .resumeCrew:hover {
+  font-size: 17px;
+  min-height: 50px;
 }
 .titleActions .portHelp {
   font-size: 16px;
@@ -148,8 +157,11 @@
     width: min(78vw, 300px);
     gap: 12px;
   }
-  .titleActions button {
+  .titleActions button,
+  .titleActions .resumeCrew,
+  .titleActions .resumeCrew:hover {
     min-height: 47px;
+    font-size: 16px;
   }
   .titleActions .castOff {
     font-size: 17px;

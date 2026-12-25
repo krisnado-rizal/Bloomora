@@ -75,6 +75,28 @@ export function notice(content, parent) {
   )
   return parent?.querySelector('.deadlineToast')
 }
+export function demoCoach(content, parent) {
+  show(
+    'demoGuide',
+    content
+      ? createPortal(
+          <aside
+            className="demoCoachWrap"
+            popover={
+              typeof HTMLElement.prototype.showPopover === 'function'
+                ? 'manual'
+                : undefined
+            }
+          >
+            {content}
+          </aside>,
+          parent,
+        )
+      : null,
+    true,
+  )
+  return parent?.querySelector('.demoCoachWrap')
+}
 export function confetti() {
   show(
     'confetti',
@@ -125,6 +147,7 @@ function App() {
         <Region name="dialog" />
       </dialog>
       <Region name="notice" />
+      <Region name="demoGuide" />
       <Region name="toast" />
       <Region name="confetti" />
     </div>

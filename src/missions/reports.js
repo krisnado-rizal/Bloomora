@@ -67,6 +67,7 @@ function detail(a) {
       {
         maxLength: "900",
         name: "feedback",
+        defaultValue: esc(demoFill("reviewNote", a)),
         placeholder: t(
           "Wajib untuk permintaan revisi",
           "Required for revision requests"
@@ -79,22 +80,23 @@ function detail(a) {
     );
   modal(
     esc(a.title),
-    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "spread" }, /* @__PURE__ */ BloomoraUI.h("div", { className: "row" }, ava(p.members[a.m]), esc(p.members[a.m].name)), stateTag(a)), missionIsland() ? /* @__PURE__ */ BloomoraUI.h("small", { className: "reviewerName" }, reviewLabel(a)) : null, " ", missionIsland() ? jobHint(a) : a.part != null ? /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "partInfo" }, partPic(a.part), a.core ? t("Komponen · ", "Component · ") : t("Mendukung · ", "Supports · "), tr(parts[a.part]))) : "", /* @__PURE__ */ BloomoraUI.h("p", null, I("MapPin", 16), " ", nameOf(a.site), " · ", t("Tenggat ", "Due "), /* @__PURE__ */ BloomoraUI.h(DueDate, { task: a }), " ", /* @__PURE__ */ BloomoraUI.h(Countdown, { task: a }), /* @__PURE__ */ BloomoraUI.h("br", null), /* @__PURE__ */ BloomoraUI.h("small", null, t("Estimasi ", "Estimate "), a.h, " ", t("jam", "h"), " · ", t("Prioritas ", "Priority "), ranks()[a.r].toLowerCase())), a.meeting ? btn(
+    /* @__PURE__ */ BloomoraUI.h("div", { className: "detailBody" }, /* @__PURE__ */ BloomoraUI.h("div", { className: "detailHead" }, /* @__PURE__ */ BloomoraUI.h("div", { className: "detailOwner" }, ava(p.members[a.m], 44), /* @__PURE__ */ BloomoraUI.h("div", { className: "detailWho" }, /* @__PURE__ */ BloomoraUI.h("b", null, esc(p.members[a.m].name)), missionIsland() ? /* @__PURE__ */ BloomoraUI.h("small", { className: "reviewerName" }, I("Crown", 13), reviewLabel(a)) : /* @__PURE__ */ BloomoraUI.h("small", null, role(a.m)))), /* @__PURE__ */ BloomoraUI.h("div", { className: "detailTags" }, stateTag(a), /* @__PURE__ */ BloomoraUI.h("span", { className: "rank r" + a.r }, I("Flag", 12), " ", ranks()[a.r]))), missionIsland() ? jobHint(a) : a.part != null ? /* @__PURE__ */ BloomoraUI.h("div", { className: "partInfo" }, partPic(a.part), a.core ? t("Komponen · ", "Component · ") : t("Mendukung · ", "Supports · "), tr(parts[a.part])) : null, /* @__PURE__ */ BloomoraUI.h("div", { className: "detailMeta" }, /* @__PURE__ */ BloomoraUI.h("div", { className: "metaTile" }, /* @__PURE__ */ BloomoraUI.h("span", { className: "metaLabel" }, I("MapPin", 14), " ", t("Lokasi", "Location")), /* @__PURE__ */ BloomoraUI.h("b", null, nameOf(a.site))), /* @__PURE__ */ BloomoraUI.h("div", { className: "metaTile" }, /* @__PURE__ */ BloomoraUI.h("span", { className: "metaLabel" }, I("CalendarClock", 14), " ", t("Tenggat", "Due")), /* @__PURE__ */ BloomoraUI.h("b", null, /* @__PURE__ */ BloomoraUI.h(DueDate, { task: a })), /* @__PURE__ */ BloomoraUI.h(Countdown, { task: a })), /* @__PURE__ */ BloomoraUI.h("div", { className: "metaTile" }, /* @__PURE__ */ BloomoraUI.h("span", { className: "metaLabel" }, I("Clock3", 14), " ", t("Estimasi", "Estimate")), /* @__PURE__ */ BloomoraUI.h("b", null, a.h, " ", t("jam", "h"))), /* @__PURE__ */ BloomoraUI.h("div", { className: "metaTile" }, /* @__PURE__ */ BloomoraUI.h("span", { className: "metaLabel" }, I("Coins", 14), " ", t("Hadiah", "Reward")), /* @__PURE__ */ BloomoraUI.h("b", null, "+", a.h * 10, " XP · +", a.h * 5, " ", t("koin", "coins")))), a.meeting ? btn(
       "meetMinutes:" + a.meeting,
-      /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("NotebookText"), t("Buka catatan kru", "Crew notes")),
-      "more"
-    ) : "", a.note ? /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("p", { className: "note" }, esc(a.note))) : "", d && !missionIsland() ? /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "dangerText" }, stateName(a.site), " · ", t("Terlambat ", "Late by "), d, t(" hari", " day(s)"))) : "", a.s === 3 ? /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("p", null, t(
+      /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("NotebookText", 16), t("Buka catatan kru", "Crew notes")),
+      "soft wide"
+    ) : null, a.note ? /* @__PURE__ */ BloomoraUI.h("div", { className: "detailNote" }, /* @__PURE__ */ BloomoraUI.h("small", null, t("Catatan tugas", "Task notes")), /* @__PURE__ */ BloomoraUI.h("p", { className: "note" }, esc(a.note))) : null, d && !missionIsland() ? /* @__PURE__ */ BloomoraUI.h("div", { className: "dangerText" }, stateName(a.site), " · ", t("Terlambat ", "Late by "), d, t(" hari", " day(s)")) : null, a.s === 3 ? /* @__PURE__ */ BloomoraUI.h("div", { className: "pauseBanner" }, I("Clock3", 16), /* @__PURE__ */ BloomoraUI.h("span", null, t(
       "Waktu keterlambatan dibekukan selama laporan ditinjau.",
       "The late timer is paused during review."
-    ))) : "", a.pause > 0 && active && !missionIsland() ? /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("small", null, t("Batas setelah jeda penilaian", "Deadline after review pause"), " ·", " ", detailedTime(deadline(a)))) : "", missionIsland() ? "" : /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "loot" }, amt(1, w), " ", amt(2, s), " ", amt(0, a.h * 5), " ", amt(3, a.h * 10), " XP")), reports(a), action, leader() && a.s < 2 ? btn(
+    ))) : null, a.pause > 0 && active && !missionIsland() ? /* @__PURE__ */ BloomoraUI.h("small", null, t("Batas setelah jeda penilaian", "Deadline after review pause"), " ·", " ", detailedTime(deadline(a))) : null, !missionIsland() ? /* @__PURE__ */ BloomoraUI.h("div", { className: "loot" }, amt(1, w), " ", amt(2, s), " ", amt(0, a.h * 5), " ", amt(3, a.h * 10), " XP") : null, a.reports.length ? /* @__PURE__ */ BloomoraUI.h("div", { className: "detailReports" }, /* @__PURE__ */ BloomoraUI.h("h3", null, I("FileText", 16), " ", t("Riwayat laporan", "Report history"), " (", a.reports.length, ")"), reports(a)) : null, /* @__PURE__ */ BloomoraUI.h("div", { className: "detailActions" }, action, /* @__PURE__ */ BloomoraUI.h("div", { className: "detailFoot" }, leader() && a.s < 2 ? btn(
       "edit:" + a.id,
       /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Pencil", 16), t("Edit tugas", "Edit task")),
       "more"
-    ) : "", btn(
+    ) : null, btn(
       "nav:1",
       /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Columns3", 16), t("Lihat semua tugas", "All tasks")),
       "more"
-    ))
+    )))),
+    "detailPanel"
   );
 }
 function reportForm(a) {
@@ -115,14 +117,14 @@ function reportForm(a) {
           "Apa yang sudah kamu kerjakan?",
           "What did you complete?"
         ),
-        defaultValue: missionIsland() ? esc(d?.body) : a.core && a.solved && a.s !== 4 ? esc(recovery[a.part].proof) : ""
+        defaultValue: missionIsland() ? esc(d?.body || demoFill("reportBody", a)) : a.core && a.solved && a.s !== 4 ? esc(recovery[a.part].proof) : ""
       }
     )), /* @__PURE__ */ BloomoraUI.h("label", null, t("Tautan hasil (opsional)", "Work link (optional)"), /* @__PURE__ */ BloomoraUI.h(
       "input",
       {
         type: "url",
         name: "link",
-        defaultValue: esc(d?.link),
+        defaultValue: esc(d?.link || demoFill("reportLink", a)),
         maxLength: "700",
         placeholder: "https://"
       }
@@ -251,14 +253,16 @@ async function submitWork(f, type, k, v, choice) {
     p.rock += s;
   }
   p.members[a.m].xp += a.h * 10;
-  if (!missionIsland()) p.members[a.m].gold += a.h * 5;
+  p.members[a.m].gold += a.h * 5;
   log(["menyetujui laporan", "approved report"], a.title);
   go(0);
   if (missionIsland() && !earned(a.part)) {
     World.burst(a.site);
     sound(3);
     build();
-    toast("+1 " + material(a.part));
+    toast(
+      "+1 " + material(a.part) + " · +" + a.h * 5 + " " + t("koin", "coins")
+    );
     return;
   }
   if (a.core) return startStory(false, a);

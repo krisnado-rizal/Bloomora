@@ -58,7 +58,7 @@ function badges() {
 function profile() {
   modal(
     t("Ganti peran", "Switch role"),
-    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "identity" }, ava(me, 62), /* @__PURE__ */ BloomoraUI.h("div", { className: "fill" }, /* @__PURE__ */ BloomoraUI.h("h2", null, esc(me.name)), /* @__PURE__ */ BloomoraUI.h("b", null, "Lv. ", 1 + Math.floor(me.xp / 100), " · ", me.xp, " XP"), missionIsland() ? "" : /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, " ", "· ", coin, " ", me.gold)), icon("member:" + p.active, "Pencil", t("Edit profil", "Edit profile"))), /* @__PURE__ */ BloomoraUI.h("p", null, t(
+    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "identity" }, ava(me, 62), /* @__PURE__ */ BloomoraUI.h("div", { className: "fill" }, /* @__PURE__ */ BloomoraUI.h("h2", null, esc(me.name)), /* @__PURE__ */ BloomoraUI.h("b", null, "Lv. ", 1 + Math.floor(me.xp / 100), " · ", me.xp, " XP · ", coin, " ", me.gold)), icon("member:" + p.active, "Pencil", t("Edit profil", "Edit profile"))), /* @__PURE__ */ BloomoraUI.h("p", null, t(
       "Simulasi di satu browser. Pilih pelaksana untuk bermain atau peninjau untuk memeriksa laporan.",
       "Single-browser demo. Choose the assignee to play or the reviewer to check reports."
     )), viewList(

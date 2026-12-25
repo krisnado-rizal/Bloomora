@@ -25,6 +25,9 @@ const realm = vm.createContext({
     },
     burst() {},
     control() {},
+    location() {
+      return { x: 0, z: 0.84 }
+    },
   },
   setInterval() {},
 })
@@ -313,7 +316,24 @@ async function verify() {
   assert.equal(historyOf(own).reviewer, 2)
   assert.equal(own.reports.length, 2)
   assert.equal(p.members[0].xp, 20)
+  assert.equal(p.members[0].gold, 10)
   assert.equal(cargo(), 1)
+  // Personal coins earned on missionIsland can purchase and place 3D decorations.
+  p.active = 0
+  me = p.members[0]
+  me.gold += 30
+  placing = 2 // Jamur (30 coins)
+  chooseSpot(-2.5, 0)
+  assert.equal(me.gold, 10)
+  assert(p.owned.includes(2))
+  assert.equal(p.decor.length, 1)
+  // Repositioning an owned decoration does not charge coins again.
+  placing = 2
+  chooseSpot(2.5, -1)
+  assert.equal(me.gold, 10)
+  assert.equal(p.decor.length, 1)
+  p.active = 2
+  me = p.members[2]
   assert(!readyToSail())
   p.active = 1
   member.s = 1
@@ -699,6 +719,145 @@ async function verify() {
   console.log(
     'OK  Perluasan, 15 bangunan, peningkatan, isolasi pratinjau dan akhir cerita',
   )
+  // Exercise IndexedDB attachment put/get/remove/prune/clear helpers.
+  const blobStore = new Map()
+  const defer = (fn) => Promise.resolve().then(fn)
+  globalThis.indexedDB = {
+    open() {
+      const req = {}
+      const storeDb = {
+        objectStoreNames: { contains: () => true },
+        close() {},
+        transaction() {
+          const tx = {}
+          let scheduled = false
+          const done = () => {
+            if (scheduled) return
+            scheduled = true
+            defer(() => tx.oncomplete?.())
+          }
+          return Object.assign(tx, {
+            objectStore() {
+              return {
+                put(val, k) {
+                  blobStore.set(k, val)
+                  done()
+                  return { result: k }
+                },
+                get(k) {
+                  done()
+                  return { result: blobStore.get(k) }
+                },
+                delete(k) {
+                  blobStore.delete(k)
+                  done()
+                },
+                getAllKeys() {
+                  const kr = { result: [...blobStore.keys()] }
+                  defer(() => {
+                    kr.onsuccess?.()
+                    done()
+                  })
+                  return kr
+                },
+                clear() {
+                  blobStore.clear()
+                  done()
+                },
+              }
+            },
+          })
+        },
+      }
+      defer(() => {
+        req.result = storeDb
+        req.onsuccess?.()
+      })
+      return req
+    },
+  }
+  await attachment('keep-1', { name: 'a.png' })
+  await attachment('orphan-1', { name: 'b.png' })
+  await attachment('drop-1', { name: 'c.png' })
+  eq((await attachment('keep-1')).name, 'a.png')
+  eq(await removeAttachments(['drop-1']), 1)
+  eq(blobStore.has('drop-1'), false)
+  eq(await pruneAttachments(['keep-1']), 1)
+  eq([...blobStore.keys()].join(','), 'keep-1')
+  eq(await clearAttachments(), true)
+  eq(blobStore.size, 0)
+  delete globalThis.indexedDB
+  console.log('OK  Penyimpanan, penghapusan, prune dan bersihkan lampiran IndexedDB')
+
+  // Exercise Quick Demo preset, JSON export/import round-trip, validation & reset.
+  let embarked = -1,
+    openedPort = 0
+  embark = (i) => {
+    embarked = i
+    db.idx = i
+    p = db.projects[i]
+    me = p.members[p.active]
+    migrate()
+  }
+  openPort = () => {
+    openedPort++
+  }
+  const demo = launchDemo()
+  assert(embarked >= 0)
+  eq(demo.voyage, 8)
+  eq(demo.members.length, 4)
+  eq(demo.tasks.length, 3)
+  eq(demo.tasks.map((t) => t.s).join(','), '2,3,0')
+  eq(myReviews().length, 1)
+  eq(roleQueue().length, 1)
+  eq(demo.decor.length, 1)
+  eq(demo.members[0].gold, 120)
+  const savedPlayerCount = net.players.length
+  const snapshot = buildBackupJson()
+  // Reject malformed / invalid JSON without corrupting current state.
+  eq(importBackupText('{bad json').ok, false)
+  eq(importBackupText('{"app":"bloomora","data":{"projects":"nope"}}').ok, false)
+  eq(db.projects.length > 0, true)
+  // Full reset clears local data and social links while preserving preferences.
+  const prevCam = db.cam
+  resetAllData()
+  eq(db.projects.length, 0)
+  eq(net.players.length, 0)
+  eq(db.cam, prevCam)
+  assert(openedPort > 0)
+  // Import restores projects, tasks, decorations, and social directory cleanly.
+  eq(importBackupText(snapshot).ok, true)
+  eq(p.name, 'Tim Bloomora')
+  eq(p.tasks.length, 3)
+  eq(net.players.length, savedPlayerCount)
+  eq(p.decor.length, 1)
+  console.log('OK  Mode demo 1-klik, ekspor/impor JSON tervalidasi, dan reset data')
+
+  // Exercise Guided Demo Mode autofill & state-driven step progression.
+  eq(demoFill('signup'), '')
+  demoGuide.active = true
+  portOpen = true
+  draft = { stage: 'signup', name: '', av: 0 }
+  assert(demoFill('signup').length > 0)
+  assert(demoFill('find').length > 0)
+  assert(demoFill('room').length > 0)
+  assert(demoFill('taskTitle', 0).length > 0)
+  assert(demoFill('reportBody', { s: 1 }).length > 0)
+  assert.notEqual(
+    demoFill('reportBody', { s: 1 }),
+    demoFill('reportBody', { s: 4 }),
+  )
+  assert.notEqual(
+    demoFill('reviewNote', { reports: [{}] }),
+    demoFill('reviewNote', { reports: [{}, {}] }),
+  )
+  eq(currentDemoStep().step, 1)
+  portOpen = false
+  eq(currentDemoStep().step, 8) // Tim Bloomora has task[1] in review (s=3)
+  demoGuide.active = false
+  eq(currentDemoStep(), null)
+  eq(demoFill('taskTitle', 0), '')
+  console.log('OK  Mode demo terpandu: autofill kontekstual dan panduan langkah otomatis')
 }
 vm.runInContext('(' + verify.toString() + ')()', realm).catch((e) => {
   console.error(e)

@@ -32,6 +32,7 @@ function render() {
   main.hidden = !page;
   BloomoraUI.show("workspace", page ? /* @__PURE__ */ BloomoraUI.h(Workspace, { page }) : null);
   World.sync();
+  syncDemoGuide();
 }
 function Workspace({ page: page2 }) {
   const Panel = [null, TaskBoard, CrewRoster, CrewActivity][page2];
@@ -62,6 +63,7 @@ function IslandHUD() {
   const actions = missionIsland() ? [
     ["nav:1", 4, t("Tugas", "Tasks")],
     ["build", 5, t("Galangan", "Shipyard")],
+    ["shop", 6, t("Dekor", "Decor")],
     ["nav:2", 10, t("Tim", "Team")],
     ["review", 9, t("Laporan", "Reports")],
     ["meetGo", 11, t("Suara", "Voice")]
@@ -182,21 +184,26 @@ function IslandHUD() {
     "panel stock",
     t("Tugas selesai", "Completed tasks")
   ), btn(
-    "alerts",
-    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Bell", 19), /* @__PURE__ */ BloomoraUI.h(AlertCount, null)),
-    "panel stock clockMenu",
-    t("Pengingat", "Reminders")
-  )) : btn(
-    "build",
-    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, amt(1, p.wood), /* @__PURE__ */ BloomoraUI.h("u", null), amt(2, p.rock)),
-    "panel stock",
-    t("Bahan tim", "Team materials")
-  ), missionIsland() ? "" : btn(
     "shop",
     amt(0, me.gold),
     "panel stock",
     t("Koin pribadi", "Personal coins")
-  ), icon(
+  ), btn(
+    "alerts",
+    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Bell", 19), /* @__PURE__ */ BloomoraUI.h(AlertCount, null)),
+    "panel stock clockMenu",
+    t("Pengingat", "Reminders")
+  )) : /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, btn(
+    "build",
+    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, amt(1, p.wood), /* @__PURE__ */ BloomoraUI.h("u", null), amt(2, p.rock)),
+    "panel stock",
+    t("Bahan tim", "Team materials")
+  ), btn(
+    "shop",
+    amt(0, me.gold),
+    "panel stock",
+    t("Koin pribadi", "Personal coins")
+  )), icon(
     "settings",
     "Settings",
     t("Pengaturan", "Settings"),

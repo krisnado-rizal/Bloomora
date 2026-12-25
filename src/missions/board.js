@@ -123,19 +123,22 @@ function MissionBoard() {
     /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Columns3", 16), t("Papan", "Board")),
     ledgerView === "cards" ? "active" : ""
   ))), tools(), /* @__PURE__ */ BloomoraUI.h(
-    "select",
+    FilterSelect,
     {
-      defaultValue: ledgerFilter,
       id: "statusFilter",
-      "aria-label": t("Filter tugas", "Filter work")
-    },
-    viewList(
-      [
+      iconName: "ListFilter",
+      value: ledgerFilter,
+      label: t("Filter status", "Filter by status"),
+      options: [
         ["all", t("Semua status", "All statuses")],
-        ["urgent", t("Segera & terlambat", "Due soon & overdue")],
-        ...statuses().map((s, i) => [String(i), s])
-      ].map(([v, s]) => /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("option", { value: v }, s)))
-    )
+        ["urgent", t("Segera & terlambat", "Due soon & overdue"), "dotUrgent"],
+        ...statuses().map((s, i) => [String(i), s, "dotS" + i])
+      ],
+      onSelect: (val) => {
+        ledgerFilter = String(val);
+        render();
+      }
+    }
   )), /* @__PURE__ */ BloomoraUI.h("div", { className: "ledgerSub" }, /* @__PURE__ */ BloomoraUI.h("b", null, done, "/", total, " ", t("tugas selesai", "tasks complete")), btn(
     readyToSail() ? "story:outro" : "build",
     /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, sailIcon(17), readyToSail() ? boatLabel() : t("Galangan", "Shipyard")),

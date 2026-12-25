@@ -36,6 +36,7 @@ function render() {
   main.hidden = !page
   BloomoraUI.show('workspace', page ? <Workspace page={page} /> : null)
   World.sync()
+  syncDemoGuide()
 }
 function Workspace({ page }) {
   const Panel = [null, TaskBoard, CrewRoster, CrewActivity][page]
@@ -121,6 +122,7 @@ function IslandHUD() {
     ? [
         ['nav:1', 4, t('Tugas', 'Tasks')],
         ['build', 5, t('Galangan', 'Shipyard')],
+        ['shop', 6, t('Dekor', 'Decor')],
         ['nav:2', 10, t('Tim', 'Team')],
         ['review', 9, t('Laporan', 'Reports')],
         ['meetGo', 11, t('Suara', 'Voice')],
@@ -406,6 +408,12 @@ function IslandHUD() {
                     t('Tugas selesai', 'Completed tasks'),
                   )}
                   {btn(
+                    'shop',
+                    amt(0, me.gold),
+                    'panel stock',
+                    t('Koin pribadi', 'Personal coins'),
+                  )}
+                  {btn(
                     'alerts',
                     <>
                       {I('Bell', 19)}
@@ -416,25 +424,25 @@ function IslandHUD() {
                   )}
                 </>
               ) : (
-                btn(
-                  'build',
-                  <>
-                    {amt(1, p.wood)}
-                    <u />
-                    {amt(2, p.rock)}
-                  </>,
-                  'panel stock',
-                  t('Bahan tim', 'Team materials'),
-                )
-              )}
-              {missionIsland()
-                ? ''
-                : btn(
+                <>
+                  {btn(
+                    'build',
+                    <>
+                      {amt(1, p.wood)}
+                      <u />
+                      {amt(2, p.rock)}
+                    </>,
+                    'panel stock',
+                    t('Bahan tim', 'Team materials'),
+                  )}
+                  {btn(
                     'shop',
                     amt(0, me.gold),
                     'panel stock',
                     t('Koin pribadi', 'Personal coins'),
                   )}
+                </>
+              )}
               {icon(
                 'settings',
                 'Settings',

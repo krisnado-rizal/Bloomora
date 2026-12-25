@@ -23,27 +23,37 @@ function portAction(k, b) {
   if (k === 'resume') {
     modal(
       t('Perjalanan tersimpan', 'Saved journeys'),
-      viewList(
-        db.projects
-          .map((v, i) =>
-            btn(
-              'port:load:' + i,
-              <>
-                {ava(v.members[v.lead || 0], 38)}
-                <div className="fill">
-                  <b>{esc(v.name)}</b>
-                  <small>
-                    {esc(v.isle)} · {v.tasks.filter((a) => a.s === 2).length}/
-                    {v.tasks.length} {t('misi', 'quests')}
-                  </small>
-                </div>
-                {I(v.homecoming ? 'Award' : 'Compass', 19)}
-              </>,
-              'pick',
-            ),
-          )
-          .reverse(),
-      ),
+      <>
+        {viewList(
+          db.projects
+            .map((v, i) =>
+              btn(
+                'port:load:' + i,
+                <>
+                  {ava(v.members[v.lead || 0], 38)}
+                  <div className="fill">
+                    <b>{esc(v.name)}</b>
+                    <small>
+                      {esc(v.isle)} · {v.tasks.filter((a) => a.s === 2).length}/
+                      {v.tasks.length} {t('misi', 'quests')}
+                    </small>
+                  </div>
+                  {I(v.homecoming ? 'Award' : 'Compass', 19)}
+                </>,
+                'pick',
+              ),
+            )
+            .reverse(),
+        )}
+        {btn(
+          'port:import',
+          <>
+            {I('Upload', 17)}
+            {t('Impor cadangan (JSON)', 'Import backup (JSON)')}
+          </>,
+          'more',
+        )}
+      </>,
     )
     return
   }
@@ -195,6 +205,14 @@ function drawPort() {
             'castOff',
           )}
           {savedTrips()}
+          {btn(
+            'port:demo',
+            <>
+              {I('Play', 18)}
+              {t('Mode demo terpandu', 'Guided demo mode')}
+            </>,
+            'demoLaunch',
+          )}
           <div className="portLinks">
             {net.current
               ? btn(
@@ -219,6 +237,7 @@ function drawPort() {
         </div>
       </>,
     )
+    syncDemoGuide()
     return
   }
   BloomoraUI.show(
@@ -231,6 +250,7 @@ function drawPort() {
       </div>
     </>,
   )
+  syncDemoGuide()
 }
 function readDraft() {
   const el = port.querySelector('[name="playerName"]')
@@ -305,6 +325,8 @@ function showHelp() {
 }
 function roomAction(k, b) {
   if (k === 'help') return showHelp()
+  if (k === 'demo') return startGuidedDemo()
+  if (k === 'import') return importBackupModal()
   if (k === 'sound' || k === 'language' || k === 'movie') {
     if (k === 'sound') {
       db.mute = !db.mute

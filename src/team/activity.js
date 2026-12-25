@@ -1,26 +1,31 @@
 // Generated from components/team/activity.jsx by npm run build.
 function tools() {
-  return /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "tools" }, /* @__PURE__ */ BloomoraUI.h("label", null, I("Search", 18), /* @__PURE__ */ BloomoraUI.h(
+  const memberItems = [
+    ["-1", t("Semua anggota", "All members")],
+    ...p.members.map((m, i) => [String(i), esc(m.name)])
+  ];
+  return /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "tools" }, /* @__PURE__ */ BloomoraUI.h("label", { className: "searchBox" }, I("Search", 17), /* @__PURE__ */ BloomoraUI.h(
     "input",
     {
       id: "search",
       type: "search",
-      placeholder: t("Cari", "Search") + "…",
+      placeholder: t("Cari tugas atau aktivitas", "Search tasks or activity") + "…",
       "aria-label": t("Cari", "Search"),
       defaultValue: esc(query)
     }
   )), /* @__PURE__ */ BloomoraUI.h(
-    "select",
+    FilterSelect,
     {
-      defaultValue: who,
       id: "who",
-      "aria-label": t("Anggota", "Members")
-    },
-    /* @__PURE__ */ BloomoraUI.h("option", { value: "-1" }, t("Semua anggota", "All members")),
-    options(
-      p.members.map((m) => m.name),
-      who
-    )
+      iconName: "Users",
+      value: String(who),
+      label: t("Filter anggota", "Filter by member"),
+      options: memberItems,
+      onSelect: (val) => {
+        who = +val;
+        render();
+      }
+    }
   )));
 }
 const matches = (m, x) => (who === -1 || m === who) && tr(x).toLowerCase().includes(query.toLowerCase());

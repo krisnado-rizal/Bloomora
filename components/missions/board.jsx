@@ -5,7 +5,7 @@ function stateTag(a) {
       <span className={'tag s' + a.s}>{statuses()[a.s]}</span>
     </>
   )
-}
+} 
 function quest(a, card = false) {
   const m = p.members[a.m],
     d = late(a)
@@ -250,23 +250,21 @@ function MissionBoard() {
           }
         </div>
         {tools()}
-        <select
-          defaultValue={ledgerFilter}
+        <FilterSelect
           id="statusFilter"
-          aria-label={t('Filter tugas', 'Filter work')}
-        >
-          {viewList(
-            [
-              ['all', t('Semua status', 'All statuses')],
-              ['urgent', t('Segera & terlambat', 'Due soon & overdue')],
-              ...statuses().map((s, i) => [String(i), s]),
-            ].map(([v, s]) => (
-              <>
-                <option value={v}>{s}</option>
-              </>
-            )),
-          )}
-        </select>
+          iconName="ListFilter"
+          value={ledgerFilter}
+          label={t('Filter status', 'Filter by status')}
+          options={[
+            ['all', t('Semua status', 'All statuses')],
+            ['urgent', t('Segera & terlambat', 'Due soon & overdue'), 'dotUrgent'],
+            ...statuses().map((s, i) => [String(i), s, 'dotS' + i]),
+          ]}
+          onSelect={(val) => {
+            ledgerFilter = String(val)
+            render()
+          }}
+        />
       </div>
       <div className="ledgerSub">
         <b>

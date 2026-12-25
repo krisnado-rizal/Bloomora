@@ -11,7 +11,7 @@ function animateBuild(i) {
     start: 0,
     duration: 3000,
     phase: -1,
-  }
+  } 
   render()
   World.buildView(i)
   doc.className = 'buildingShot'
@@ -325,15 +325,29 @@ function impact(days = 0) {
 }
 function shop() {
   modal(
-    t('Toko dekorasi', 'Decoration shop'),
     <>
-      <div className="spread">
-        <span className="row">
-          {ava(me)} {esc(me.name)}
+      {I('Store', 21)}
+      {t('Toko dekorasi', 'Decoration shop')}
+    </>,
+    <>
+      <div className="spread storeTop">
+        <span className="row storeUser">
+          {ava(me)} <b>{esc(me.name)}</b>
         </span>
-        <span className="wallet">{amt(0, me.gold)}</span>
+        <div className="walletBar">
+          <span className="wallet">{amt(0, me.gold)}</span>
+          {btn(
+            'demoCoins',
+            <>
+              {I('Plus', 14)}
+              100
+            </>,
+            'soft demoCoin',
+            t('Tambah 100 koin (demo)', 'Add 100 coins (demo)'),
+          )}
+        </div>
       </div>
-      <p>
+      <p className="storeLead">
         {t(
           'Pilih dekorasi, lalu ketuk tempat di pulau. Biaya dipotong saat dipasang pertama kali.',
           'Pick an item, then tap the island. Pay only on first placement.',
@@ -377,10 +391,10 @@ function shop() {
       {btn(
         'play',
         <>
-          {I('Gamepad2')}
+          {I('Gamepad2', 18)}
           {t('Main untuk koin', 'Play for coins')}
         </>,
-        'more',
+        'more storePlay',
       )}
     </>,
     'store',

@@ -163,6 +163,7 @@ function detail(a) {
             <textarea
               maxLength="900"
               name="feedback"
+              defaultValue={esc(demoFill('reviewNote', a))}
               placeholder={t(
                 'Wajib untuk permintaan revisi',
                 'Required for revision requests',
@@ -192,122 +193,162 @@ function detail(a) {
     )
   modal(
     esc(a.title),
-    <>
-      <div className="spread">
-        <div className="row">
-          {ava(p.members[a.m])}
-          {esc(p.members[a.m].name)}
+    <div className="detailBody">
+      <div className="detailHead">
+        <div className="detailOwner">
+          {ava(p.members[a.m], 44)}
+          <div className="detailWho">
+            <b>{esc(p.members[a.m].name)}</b>
+            {missionIsland() ? (
+              <small className="reviewerName">
+                {I('Crown', 13)}
+                {reviewLabel(a)}
+              </small>
+            ) : (
+              <small>{role(a.m)}</small>
+            )}
+          </div>
         </div>
-        {stateTag(a)}
+        <div className="detailTags">
+          {stateTag(a)}
+          <span className={'rank r' + a.r}>
+            {I('Flag', 12)} {ranks()[a.r]}
+          </span>
+        </div>
       </div>
-      {missionIsland() ? (
-        <small className="reviewerName">{reviewLabel(a)}</small>
-      ) : null}{' '}
+
       {missionIsland() ? (
         jobHint(a)
       ) : a.part != null ? (
-        <>
-          <div className="partInfo">
-            {partPic(a.part)}
-            {a.core
-              ? t('Komponen · ', 'Component · ')
-              : t('Mendukung · ', 'Supports · ')}
-            {tr(parts[a.part])}
-          </div>
-        </>
-      ) : (
-        ''
-      )}
-      <p>
-        {I('MapPin', 16)} {nameOf(a.site)} · {t('Tenggat ', 'Due ')}
-        <DueDate task={a} /> <Countdown task={a} />
-        <br />
-        <small>
-          {t('Estimasi ', 'Estimate ')}
-          {a.h} {t('jam', 'h')} · {t('Prioritas ', 'Priority ')}
-          {ranks()[a.r].toLowerCase()}
-        </small>
-      </p>
+        <div className="partInfo">
+          {partPic(a.part)}
+          {a.core
+            ? t('Komponen · ', 'Component · ')
+            : t('Mendukung · ', 'Supports · ')}
+          {tr(parts[a.part])}
+        </div>
+      ) : null}
+
+      <div className="detailMeta">
+        <div className="metaTile">
+          <span className="metaLabel">
+            {I('MapPin', 14)} {t('Lokasi', 'Location')}
+          </span>
+          <b>{nameOf(a.site)}</b>
+        </div>
+        <div className="metaTile">
+          <span className="metaLabel">
+            {I('CalendarClock', 14)} {t('Tenggat', 'Due')}
+          </span>
+          <b>
+            <DueDate task={a} />
+          </b>
+          <Countdown task={a} />
+        </div>
+        <div className="metaTile">
+          <span className="metaLabel">
+            {I('Clock3', 14)} {t('Estimasi', 'Estimate')}
+          </span>
+          <b>
+            {a.h} {t('jam', 'h')}
+          </b>
+        </div>
+        <div className="metaTile">
+          <span className="metaLabel">
+            {I('Coins', 14)} {t('Hadiah', 'Reward')}
+          </span>
+          <b>
+            +{a.h * 10} XP · +{a.h * 5} {t('koin', 'coins')}
+          </b>
+        </div>
+      </div>
+
       {a.meeting
         ? btn(
             'meetMinutes:' + a.meeting,
             <>
-              {I('NotebookText')}
+              {I('NotebookText', 16)}
               {t('Buka catatan kru', 'Crew notes')}
             </>,
-            'more',
+            'soft wide',
           )
-        : ''}
+        : null}
+
       {a.note ? (
-        <>
+        <div className="detailNote">
+          <small>{t('Catatan tugas', 'Task notes')}</small>
           <p className="note">{esc(a.note)}</p>
-        </>
-      ) : (
-        ''
-      )}
+        </div>
+      ) : null}
+
       {d && !missionIsland() ? (
-        <>
-          <div className="dangerText">
-            {stateName(a.site)} · {t('Terlambat ', 'Late by ')}
-            {d}
-            {t(' hari', ' day(s)')}
-          </div>
-        </>
-      ) : (
-        ''
-      )}
+        <div className="dangerText">
+          {stateName(a.site)} · {t('Terlambat ', 'Late by ')}
+          {d}
+          {t(' hari', ' day(s)')}
+        </div>
+      ) : null}
+
       {a.s === 3 ? (
-        <>
-          <p>
+        <div className="pauseBanner">
+          {I('Clock3', 16)}
+          <span>
             {t(
               'Waktu keterlambatan dibekukan selama laporan ditinjau.',
               'The late timer is paused during review.',
             )}
-          </p>
-        </>
-      ) : (
-        ''
-      )}
+          </span>
+        </div>
+      ) : null}
+
       {a.pause > 0 && active && !missionIsland() ? (
-        <>
-          <small>
-            {t('Batas setelah jeda penilaian', 'Deadline after review pause')} ·{' '}
-            {detailedTime(deadline(a))}
-          </small>
-        </>
-      ) : (
-        ''
-      )}
-      {missionIsland() ? (
-        ''
-      ) : (
-        <>
-          <div className="loot">
-            {amt(1, w)} {amt(2, s)} {amt(0, a.h * 5)} {amt(3, a.h * 10)} XP
-          </div>
-        </>
-      )}
-      {reports(a)}
-      {action}
-      {leader() && a.s < 2
-        ? btn(
-            'edit:' + a.id,
+        <small>
+          {t('Batas setelah jeda penilaian', 'Deadline after review pause')} ·{' '}
+          {detailedTime(deadline(a))}
+        </small>
+      ) : null}
+
+      {!missionIsland() ? (
+        <div className="loot">
+          {amt(1, w)} {amt(2, s)} {amt(0, a.h * 5)} {amt(3, a.h * 10)} XP
+        </div>
+      ) : null}
+
+      {a.reports.length ? (
+        <div className="detailReports">
+          <h3>
+            {I('FileText', 16)} {t('Riwayat laporan', 'Report history')} (
+            {a.reports.length})
+          </h3>
+          {reports(a)}
+        </div>
+      ) : null}
+
+      <div className="detailActions">
+        {action}
+        <div className="detailFoot">
+          {leader() && a.s < 2
+            ? btn(
+                'edit:' + a.id,
+                <>
+                  {I('Pencil', 16)}
+                  {t('Edit tugas', 'Edit task')}
+                </>,
+                'more',
+              )
+            : null}
+          {btn(
+            'nav:1',
             <>
-              {I('Pencil', 16)}
-              {t('Edit tugas', 'Edit task')}
+              {I('Columns3', 16)}
+              {t('Lihat semua tugas', 'All tasks')}
             </>,
             'more',
-          )
-        : ''}
-      {btn(
-        'nav:1',
-        <>
-          {I('Columns3', 16)}
-          {t('Lihat semua tugas', 'All tasks')}
-        </>,
-        'more',
-      )}
-    </>,
+          )}
+        </div>
+      </div>
+    </div>,
+    'detailPanel',
   )
 }
 function reportForm(a) {
@@ -338,7 +379,7 @@ function reportForm(a) {
           )}
           defaultValue={
             missionIsland()
-              ? esc(d?.body)
+              ? esc(d?.body || demoFill('reportBody', a))
               : a.core && a.solved && a.s !== 4
                 ? esc(recovery[a.part].proof)
                 : ''
@@ -350,7 +391,7 @@ function reportForm(a) {
         <input
           type="url"
           name="link"
-          defaultValue={esc(d?.link)}
+          defaultValue={esc(d?.link || demoFill('reportLink', a))}
           maxLength="700"
           placeholder="https://"
         />
@@ -521,14 +562,21 @@ async function submitWork(f, type, k, v, choice) {
     p.rock += s
   }
   p.members[a.m].xp += a.h * 10
-  if (!missionIsland()) p.members[a.m].gold += a.h * 5
+  p.members[a.m].gold += a.h * 5
   log(['menyetujui laporan', 'approved report'], a.title)
   go(0)
   if (missionIsland() && !earned(a.part)) {
     World.burst(a.site)
     sound(3)
     build()
-    toast('+1 ' + material(a.part))
+    toast(
+      '+1 ' +
+        material(a.part) +
+        ' · +' +
+        a.h * 5 +
+        ' ' +
+        t('koin', 'coins'),
+    )
     return
   }
   if (a.core) return startStory(false, a)

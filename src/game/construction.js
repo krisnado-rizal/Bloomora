@@ -180,8 +180,13 @@ function impact(days = 0) {
 }
 function shop() {
   modal(
-    t("Toko dekorasi", "Decoration shop"),
-    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "spread" }, /* @__PURE__ */ BloomoraUI.h("span", { className: "row" }, ava(me), " ", esc(me.name)), /* @__PURE__ */ BloomoraUI.h("span", { className: "wallet" }, amt(0, me.gold))), /* @__PURE__ */ BloomoraUI.h("p", null, t(
+    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Store", 21), t("Toko dekorasi", "Decoration shop")),
+    /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h("div", { className: "spread storeTop" }, /* @__PURE__ */ BloomoraUI.h("span", { className: "row storeUser" }, ava(me), " ", /* @__PURE__ */ BloomoraUI.h("b", null, esc(me.name))), /* @__PURE__ */ BloomoraUI.h("div", { className: "walletBar" }, /* @__PURE__ */ BloomoraUI.h("span", { className: "wallet" }, amt(0, me.gold)), btn(
+      "demoCoins",
+      /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Plus", 14), "100"),
+      "soft demoCoin",
+      t("Tambah 100 koin (demo)", "Add 100 coins (demo)")
+    ))), /* @__PURE__ */ BloomoraUI.h("p", { className: "storeLead" }, t(
       "Pilih dekorasi, lalu ketuk tempat di pulau. Biaya dipotong saat dipasang pertama kali.",
       "Pick an item, then tap the island. Pay only on first placement."
     )), /* @__PURE__ */ BloomoraUI.h("div", { className: "shopgrid" }, viewList(
@@ -195,8 +200,8 @@ function shop() {
       })
     )), btn(
       "play",
-      /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Gamepad2"), t("Main untuk koin", "Play for coins")),
-      "more"
+      /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, I("Gamepad2", 18), t("Main untuk koin", "Play for coins")),
+      "more storePlay"
     )),
     "store"
   );

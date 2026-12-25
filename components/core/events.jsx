@@ -6,6 +6,25 @@ async function handleForm(e) {
     v = Object.fromEntries(new FormData(f))
   for (let x in v) if (typeof v[x] === 'string') v[x] = v[x].trim()
   if (type === 'social') return socialSubmit(k, f, v)
+  if (type === 'backup' && k === 'import') {
+    const file = v.backup
+    if (!file || !file.size) {
+      const err = $('#backupError')
+      if (err)
+        err.textContent = t(
+          'Pilih file .json terlebih dahulu.',
+          'Choose a .json file first.',
+        )
+      return
+    }
+    const text = await file.text()
+    const res = importBackupText(text)
+    if (!res.ok) {
+      const err = $('#backupError')
+      if (err) err.textContent = res.error
+    }
+    return
+  }
   if (type === 'brief') return briefCrew(v)
   if (['report', 'decision'].includes(type))
     return submitWork(f, type, k, v, e.submitter?.value)
@@ -119,9 +138,13 @@ function handleInput(e) {
     refreshList()
     return
   }
-  if (['who', 'search'].includes(e.target.id)) {
-    query = $('#search').value
-    who = +$('#who').value
+  if (e.target.id === 'search') {
+    query = e.target.value
+    BloomoraUI.show('results', page === 1 ? ledgerResults() : logs())
+    return
+  }
+  if (e.target.id === 'who') {
+    who = +e.target.value
     BloomoraUI.show('results', page === 1 ? ledgerResults() : logs())
   }
 }
@@ -132,6 +155,7 @@ function handleAction(e) {
     a = p?.tasks.find((a) => a.id === k)
   if (['port', 'playAs', 'brief', 'gear', 'logScene'].includes(act))
     return shipActions(act, k, b, el)
+  if (act === 'demoGuide') return demoGuideAction(k)
   if (act === 'social') return socialAction(k, b)
   if (act === 'close' && (voiceSession || voiceGuestKey)) return leaveVoice()
   if (portOpen && act !== 'close') return
@@ -210,6 +234,7 @@ function handleAction(e) {
         (a.core && (!missionIsland() || a.reports.length))
       )
         return
+      removeAttachments(a.reports.map((r) => r.file?.id)).catch(() => {})
       p.tasks = p.tasks.filter((x) => x !== a)
       log(['menghapus', 'deleted'], a.title)
       if (readyToSail() && !p.homecoming) return completeTrip()
@@ -347,6 +372,26 @@ function gameAction(act, k, b, a) {
     case 'camera':
       World.control(k)
       break
+    case 'camMode':
+      db.cam = db.cam === 'center' ? 'zone' : 'center'
+      save()
+      World.followNow?.()
+      settings()
+      break
+    case 'settingsLang':
+      db.en = !db.en
+      save()
+      render()
+      settings()
+      break
+    case 'settingsAudio':
+      db.mute = !db.mute
+      syncAudio()
+      save()
+      sound(2)
+      render()
+      settings()
+      break
     case 'eco':
       db.eco = !db.eco
       save()
@@ -389,6 +434,31 @@ function gameAction(act, k, b, a) {
       break
     case 'shop':
       shop()
+      break
+    case 'demoCoins':
+      me.gold += 100
+      save()
+      render()
+      shop()
+      sound(2)
+      break
+    case 'demoStart':
+      launchDemo()
+      break
+    case 'guidedDemo':
+      startGuidedDemo()
+      break
+    case 'backupExport':
+      exportBackup()
+      break
+    case 'backupImport':
+      importBackupModal()
+      break
+    case 'resetAsk':
+      confirmResetModal()
+      break
+    case 'resetConfirm':
+      resetAllData()
       break
     case 'putaway':
       p.decor = p.decor.filter((a) => a.j !== i)

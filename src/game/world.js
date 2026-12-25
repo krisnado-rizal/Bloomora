@@ -17,6 +17,13 @@ const World = (() => {
     sa,
     focusX = 0,
     focusZ = 0,
+    targetFocusX = 0,
+    targetFocusZ = 0,
+    renderFocusX = 0,
+    renderFocusZ = 0,
+    bakedX = 0,
+    bakedZ = 0,
+    depthBias = 0,
     pitch = 0.675,
     cp = sqrt(1 - pitch * pitch)
   let pixels,
@@ -24,6 +31,13 @@ const World = (() => {
     frame,
     base,
     baseDepth,
+    panBuf,
+    panDepth,
+    panW = 0,
+    panH = 0,
+    panPadX = 0,
+    panPadY = 0,
+    baking = false,
     dirty = true,
     world = [],
     mesh,
@@ -179,19 +193,35 @@ const World = (() => {
 
   // #region Kamera, rasterisasi dan bayangan
   function project(q) {
-    let x = q[0] - focusX,
-      z = q[2] - focusZ,
+    let x = q[0] - renderFocusX,
+      z = q[2] - renderFocusZ,
       r = sa * x + ca * z
     return [
       cx + scale * (ca * x - sa * z),
       cy + scale * (r * pitch - cp * q[1]),
-      r * cp + q[1] * pitch,
+      r * cp + q[1] * pitch + depthBias,
     ]
   }
   function unproject(x, y, h = 0) {
     let a = (x - cx) / scale,
       b = ((y - cy) / scale + cp * h) / pitch
-    return [focusX + ca * a + sa * b, focusZ - sa * a + ca * b]
+    return [renderFocusX + ca * a + sa * b, renderFocusZ - sa * a + ca * b]
+  }
+  function screenAt(qx, qz, fx, fz) {
+    let x = qx - fx,
+      z = qz - fz,
+      r = sa * x + ca * z
+    return [cx + scale * (ca * x - sa * z), cy + scale * r * pitch]
+  }
+  function worldShift(dxScreen, dyScreen) {
+    let a = dxScreen / scale,
+      b = dyScreen / (scale * pitch)
+    return [ca * a + sa * b, -sa * a + ca * b]
+  }
+  function snapFocus() {
+    targetFocusX = renderFocusX = focusX
+    targetFocusZ = renderFocusZ = focusZ
+    depthBias = 0
   }
   function sun(q) {
     return [
@@ -202,9 +232,10 @@ const World = (() => {
   }
   // Per-pixel depth test, barycentric interpolation of shadow coordinates.
   function scan(a, b, c, t, pass, light) {
-    let w = pass ? 1024 : W,
-      h = pass ? 1024 : H,
-      zbuf = pass ? shadow : depth
+    let w = pass ? 1024 : baking ? panW : W,
+      h = pass ? 1024 : baking ? panH : H,
+      zbuf = pass ? shadow : baking ? panDepth : depth,
+      out = baking ? panBuf : pixels
     let x0 = max(0, Math.ceil(min(a[0], b[0], c[0]))),
       x1 = min(w - 1, floor(max(a[0], b[0], c[0])))
     let y0 = max(0, Math.ceil(min(a[1], b[1], c[1]))),
@@ -250,7 +281,7 @@ const World = (() => {
           if (shadow[Y * 1024 + X] > A[2] + u * B[2] + v * C[2] + 0.065)
             col = t[4]
         }
-        pixels[k] = col
+        out[k] = col
       }
     }
   }
@@ -272,6 +303,13 @@ const World = (() => {
     depth = new Float32Array(W * H)
     base = new Uint32Array(W * H)
     baseDepth = new Float32Array(W * H)
+    const padRatio = db.eco ? 0.3 : 0.42
+    panPadX = min(round(W * padRatio), db.eco ? 320 : 520)
+    panPadY = min(round(H * padRatio), db.eco ? 220 : 360)
+    panW = W + panPadX * 2
+    panH = H + panPadY * 2
+    panBuf = new Uint32Array(panW * panH)
+    panDepth = new Float32Array(panW * panH)
     camera()
   }
   function camera() {
@@ -296,6 +334,7 @@ const World = (() => {
       cy = H * 0.592
       cx = W * 0.5
     }
+    snapFocus()
     if (journey) journey.backdrop = false
     dirty = true
   }
@@ -311,12 +350,44 @@ const World = (() => {
     dirty = true
   }
   function bake() {
-    depth.fill(-1e4)
-    pixels.fill(pack(0x40baca))
+    bakedX = renderFocusX = focusX
+    bakedZ = renderFocusZ = focusZ
+    depthBias = 0
+    panDepth.fill(-1e4)
+    panBuf.fill(pack(0x40baca))
+    baking = true
+    cx += panPadX
+    cy += panPadY
     draw(world, false, true)
-    base.set(pixels)
-    baseDepth.set(depth)
+    cx -= panPadX
+    cy -= panPadY
+    baking = false
     dirty = false
+  }
+  function blitPan() {
+    if (dirty) bake()
+    let dfx = focusX - bakedX,
+      dfz = focusZ - bakedZ
+    let dr = sa * dfx + ca * dfz
+    let sx = round(-scale * (ca * dfx - sa * dfz)),
+      sy = round(-scale * pitch * dr)
+    if (abs(sx) > panPadX || abs(sy) > panPadY) {
+      bake()
+      sx = sy = 0
+    }
+    const a = -sx / scale,
+      b = -sy / (scale * pitch)
+    renderFocusX = bakedX + ca * a + sa * b
+    renderFocusZ = bakedZ - sa * a + ca * b
+    depthBias = b * cp
+    const ox = panPadX - sx,
+      oy = panPadY - sy
+    for (let y = 0; y < H; y++) {
+      const src = (y + oy) * panW + ox
+      const dst = y * W
+      pixels.set(panBuf.subarray(src, src + W), dst)
+      depth.set(panDepth.subarray(src, src + W), dst)
+    }
   }
   // #endregion
 
@@ -1012,15 +1083,51 @@ const World = (() => {
       } else if (!blocked(loc.x + x * s, loc.z)) loc.x += x * s
       else if (!blocked(loc.x, loc.z + z * s)) loc.z += z * s
     }
-    let X = project([loc.x, 0, loc.z]),
-      ox = X[0] / W,
-      oy = X[1] / H
-    if (ox < 0.15 || ox > 0.84 || oy < 0.2 || oy > 0.79) {
-      let u = unproject(X[0] + cx - W * 0.5, X[1] + cy - H * 0.52)
-      focusX = u[0]
-      focusZ = u[1]
-      dirty = true
+    updateCamera(dt)
+  }
+  function followTarget(snap = false) {
+    if (construction || future || panorama || journey || !W || !H) return
+    const [tx, ty] = screenAt(loc.x, loc.z, targetFocusX, targetFocusZ)
+    let dx = 0,
+      dy = 0
+    if (db.cam === 'center') {
+      dx = tx - W * 0.5
+      dy = ty - H * 0.52
+    } else {
+      const minX = W * 0.32,
+        maxX = W * 0.68,
+        minY = H * 0.3,
+        maxY = H * 0.68
+      if (tx < minX) dx = tx - minX
+      else if (tx > maxX) dx = tx - maxX
+      if (ty < minY) dy = ty - minY
+      else if (ty > maxY) dy = ty - maxY
     }
+    if (dx || dy) {
+      const [dfx, dfz] = worldShift(dx, dy)
+      targetFocusX += dfx
+      targetFocusZ += dfz
+    }
+    if (snap) {
+      focusX = targetFocusX
+      focusZ = targetFocusZ
+    }
+  }
+  function updateCamera(dt) {
+    if (construction || future || panorama || journey) return
+    followTarget(false)
+    const dist = hypot(targetFocusX - focusX, targetFocusZ - focusZ)
+    if (dist < 0.002) {
+      focusX = targetFocusX
+      focusZ = targetFocusZ
+      return
+    }
+    const reduced =
+      typeof matchMedia === 'function' &&
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    const blend = reduced ? 1 : 1 - Math.exp(-8.5 * dt)
+    focusX += (targetFocusX - focusX) * blend
+    focusZ += (targetFocusZ - focusZ) * blend
   }
   function atSite(i) {
     return hypot(loc.x - lots[i].x, loc.z - lots[i].z) < 2.54
@@ -1098,9 +1205,7 @@ const World = (() => {
       if (!dirty && !construction) return
     }
     move(dt)
-    if (dirty) bake()
-    depth.set(baseDepth)
-    pixels.set(base)
+    blitPan()
     mesh = []
     ambient(now * 0.001)
     if (construction) assemble(now)
@@ -1564,6 +1669,9 @@ const World = (() => {
       cy,
       focusX,
       focusZ,
+      renderFocusX,
+      renderFocusZ,
+      depthBias,
       bounds,
       seed,
     }
@@ -1571,7 +1679,7 @@ const World = (() => {
     cp = sqrt(1 - pitch * pitch)
     ca = 1
     sa = 0
-    focusX = focusZ = 0
+    focusX = focusZ = renderFocusX = renderFocusZ = depthBias = 0
     scale = min(W / (s === 5 ? 10.4 : 12.9), H / 13.75)
     cx = W * 0.5
     cy = H * (W < H ? 0.495 : 0.54)
@@ -1707,7 +1815,22 @@ const World = (() => {
       }
       ctx.restore()
     }
-    ;({ pitch, cp, ca, sa, scale, cx, cy, focusX, focusZ, bounds, seed } = old)
+    ;({
+      pitch,
+      cp,
+      ca,
+      sa,
+      scale,
+      cx,
+      cy,
+      focusX,
+      focusZ,
+      renderFocusX,
+      renderFocusZ,
+      depthBias,
+      bounds,
+      seed,
+    } = old)
     dirty = true
   }
   // #endregion
@@ -1721,6 +1844,17 @@ const World = (() => {
     buildView,
     endView,
     resize,
+    followNow: () => followTarget(false),
+    cameraState: () => ({
+      focusX,
+      focusZ,
+      targetFocusX,
+      targetFocusZ,
+      bakedX,
+      bakedZ,
+      panPadX,
+      panPadY,
+    }),
     travelling: () => !!destination,
     location: () => loc,
   }

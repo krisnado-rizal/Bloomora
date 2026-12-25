@@ -10,8 +10,8 @@ function resetHub(user, tab, activeRoom = null) {
     user,
     tab,
     activeRoom,
-    term: "",
-    roomName: "",
+    term: tab === "find" ? demoFill("find") : "",
+    roomName: tab === "room" && !activeRoom ? demoFill("room") : "",
     notice: "",
     letter: null
   };
@@ -126,6 +126,8 @@ function pendingCard(u, room) {
 }
 function FriendList() {
   const id = hub.user, pals = palsOf(id), outgoing = net.links.filter((l) => l.from === id && !l.accepted);
+  if (hub.tab === "find" && !hub.term && demoGuide?.active)
+    hub.term = demoFill("find");
   let body = "";
   if (hub.tab === "find") {
     body = /* @__PURE__ */ BloomoraUI.h(BloomoraUI.Fragment, null, /* @__PURE__ */ BloomoraUI.h(
