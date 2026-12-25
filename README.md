@@ -103,9 +103,9 @@ Pengujian otomatis (`npm test` & `npm run test:ui`) dan pengujian manual lintas 
 
 ## 8. Tautan Karya
 
-- **Website yang sudah di-deploy:** [https://...]
+- **Website yang sudah di-deploy:** https://bloomora.gdg.my.id/
 - **Repository source code:** https://github.com/krisnado-rizal/Bloomora
-- **Video demo (maksimal 3 menit):** [https://...]
+- **Video demo (maksimal 3 menit):** https://drive.google.com/file/d/1mTTsfW91KbnMz0bQZ-cmIzja8RfUBEja/view?usp=sharing
 
 Dokumentasi pendukung di folder `docs/`:
 - [docs/CHECKLIST-PENGUMPULAN.md](docs/CHECKLIST-PENGUMPULAN.md) — Checklist kelengkapan pengumpulan AXIS 2026
@@ -123,9 +123,8 @@ Bloomora **tidak memerlukan login atau kredensial akun server**. Seluruh peran (
 
 ## 10. Tim Pengembang
 
-- **Krisnado Rizal Kusuma W.** — Frontend Developer 
-- **Gadang Jatu Mahiswara** — Frontend Developer
-
+- **Gadang Jatu Mahiswara** 
+- **Krisnado Rizal Kusuma W.**
 
 ## 11. Lisensi dan Atribusi
 
