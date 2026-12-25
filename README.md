@@ -1,82 +1,138 @@
 # Bloomora · Layar Pulang
 
-Game kolaborasi tim untuk AXIS 2026, kategori C. Ketua membagi tugas nyata. Laporan yang disetujui menghasilkan bahan untuk merakit kapal dan pulang bersama. Peran disimulasikan dalam satu browser. Buka tab kru dari menu Suara untuk mencoba obrolan dua arah.
+> AXIS 2026 | Frontend Development Competition | GALAKSI 2026
 
-## Mulai di VS Code
+**Kategori:** C (Collaborative Digital Enterprise Platform)
 
-1. Ekstrak ZIP, lalu buka folder yang berisi `index.html` dengan **File → Open Folder**.
-2. Klik kanan `index.html` dan pilih **Open with Live Server**. Pasang ekstensi Live Server jika pilihan itu belum muncul.
-3. Pilih **Petualangan baru**, buat profil, lalu cari teman. Gunakan **Buka sebagai** untuk mencoba profil penerima. Terima pertemanan, buat ruang, undang teman, lalu terima undangannya dan berangkat.
+**Tim:** Izin Serius
 
-Seluruh antarmuka memakai React 18.3.1. Pelabuhan, profil, teman, ruang, cerita, peta, papan tugas, tantangan, laporan dan ruang suara berbagi satu aplikasi. Mesin gambar 3D tetap menggambar ke Canvas. ZIP sudah berisi hasil build dan aset lokal, jadi kamu bisa langsung bermain lewat Live Server tanpa memasang paket Node.js.
+**Perguruan Tinggi:** Universitas Negeri Surabaya
 
-**Mencoba suara** — Di pulau, pilih **Suara → Kru → Buka tab** untuk menjalankan dua peran sekaligus. Aktifkan mic pada tab yang ingin berbicara. Gunakan satu browser dan profil yang sama. Chat bisa digunakan tanpa izin mic. Baca bagian ruang suara di petunjuk bermain untuk batasan dan cara menutup sesi.
+**Status proyek:** Siap dinilai
 
-Jika sudah memasang Python, kamu juga bisa menjalankan `py -m http.server 8000 --bind 127.0.0.1` di Windows atau `python3 -m http.server 8000 --bind 127.0.0.1` di macOS dan Linux. Buka [localhost](http://127.0.0.1:8000).
+## 1. Ringkasan Proyek
 
-[Petunjuk bermain lengkap](docs/bermain.md) · [Rencana demo AXIS](docs/demo-axis.md)
+Dalam kerja kelompok mahasiswa maupun tim proyek skala kecil, pembagian tugas, bukti hasil kerja, catatan revisi, dan pengingat tenggat sering tersebar di berbagai grup obrolan sehingga progres sulit dipantau dan beban antaranggota menjadi tidak seimbang. Sementara itu, aplikasi manajemen proyek konvensional kerap terasa kaku sehingga keterlibatan anggota dalam memperbarui progres masih rendah.
 
-## Ketua juga bisa mengerjakan tugas
+**Bloomora · Layar Pulang** adalah aplikasi web kolaborasi tim dan manajemen tugas berbasis game 3D di Pulau Sora. Ketua membagi tugas nyata beserta tenggat dan estimasi jam kerja, anggota mengerjakan misi serta mengirim laporan dan lampiran bukti melalui mini-game verifikasi, lalu peninjau menyetujui atau meminta revisi dengan catatan wajib. Setiap laporan yang disetujui menghasilkan komponen kapal (*Papan kayu*, *Poros besi*, atau *Kain kanvas*) yang dibutuhkan secara kolektif untuk merakit kapal dan berlayar pulang bersama — menjadikan koordinasi tim lebih transparan, akuntabel, dan memotivasi.
 
-Secara default, ketua meninjau tugas anggota. Untuk mengambil pekerjaan, pilih namamu yang bertanda **Ketua** di **Bagi tugas**. Pilih seorang anggota di **Peninjau laporan ketua**. Bila hanya ada satu anggota, namanya otomatis terpilih.
+## 2. Kategori Studi Kasus
 
-Buka **Tugas → Kerjakan → Kirim hasil**. Tulis laporan, selesaikan tantangan dan cek nama penerima. Setelah dikirim, gunakan **Tinjau sebagai** untuk mencoba sisi peninjau. Peninjau bisa meminta revisi dengan catatan atau menyetujui hasil. Semua tugas mengikuti aturan bahan, tenggat dan XP yang sama. Ketua yang ikut bekerja tidak menambah target minimum kapal.
+Pilih **satu** kategori yang sesuai:
 
-Ini simulasi pergantian peran dalam satu browser. Aturan penilaian berlaku pada peran aktif. Siapa saja yang memakai browser tersebut bisa berganti profil. Untuk penilaian sungguhan antarpengguna, sistem perlu autentikasi, izin dan penyimpanan bersama di server.
+- **A. Business & Enterprise Digitalization:** digitalisasi proses bisnis, produk, transaksi, dan persediaan.
+- **B. Organizational Management & Governance:** pengajuan layanan, persetujuan, dan pemantauan administrasi organisasi.
+- **C. Collaborative Digital Enterprise Platform:** manajemen proyek, kolaborasi, pembagian tugas, dan ringkasan aktivitas.
 
-## Mau mengubah bagian mana?
+**Kategori terpilih:** **C — Collaborative Digital Enterprise Platform.** Bloomora berfokus langsung pada pengelolaan proyek kolaboratif: pembagian tugas terstruktur, pemantauan kapasitas tim, alur pengiriman bukti dan peninjauan berjenjang (setujui/revisi), peringatan tenggat waktu, ruang diskusi suara/chat dengan notulen rapat, serta ringkasan aktivitas tim secara menyeluruh.
 
-Semua jalur web di bawah mengacu ke folder tempat `index.html` berada. Di ZIP, folder itu adalah folder utama. Di repositori hosting, file web ada di `dist/`. Folder `components/` selalu berdampingan dengan `package.json`. Edit sumber JSX untuk file yang berawalan komentar `Generated from`. Hasil kompilasi akan ditimpa setiap build.
+## 3. Fitur Utama
 
-| Bagian | File yang perlu dibuka |
-| --- | --- |
-| Akar React, panel dan notifikasi | `components/App.jsx` |
-| Warna, bayangan, dan tema tombol | `styles/tokens.css` dan `styles/theme.css` |
-| Laut di layar ponsel, ikan dan terumbu | `components/crew/Lagoon.jsx` dan `styles/lagoon.css` |
-| Halaman awal dan video | `components/crew/harbor.jsx` dan `styles/harbor.css` |
-| Teman, pencarian, dan profil | `components/crew/friends.jsx` dan `styles/crew.css` |
-| Syarat mutual, undangan, dan keanggotaan | `src/crew/social.js` |
-| Ruang, kotak masuk, dan aksi tombolnya | `components/crew/room.jsx`, `inbox.jsx` dan `actions.jsx` |
-| Pembagian tugas dan papan misi | `components/missions/assignment.jsx` dan `board.jsx` |
-| Jam tenggat dan pop-up satu jam | `components/missions/deadlines.jsx` |
-| Pengiriman, revisi, persetujuan, dan lampiran | `components/missions/delivery.jsx`, `reports.jsx` dan `src/missions/attachments.js` |
-| Anggota, sesi suara, dan riwayat aktivitas | `components/team/members.jsx`, `meetings.jsx` dan `activity.jsx` |
-| Ruang suara dan adegan api unggun | `components/Room.jsx`, `components/Camp.jsx` dan `styles/voice.css` |
-| Penghubung ruang ke game dan tampilan cadangan | `components/team/session.jsx` |
-| Audio dan koneksi antartab | `src/team/voice.js` (MediaStream, WebRTC) dan `src/team/channel.js` (BroadcastChannel) |
-| Tampilan HP dan kartu pilihan tugas | `styles/responsive.css` dan `components/missions/assignment.jsx` |
-| Kebutuhan perbaikan sesuai jumlah pemain | Fungsi `damagePlan` di `components/game/shipyard.jsx` |
-| Tantangan, dialog, dan urutan adegan | `components/game/challenges.jsx`, `src/game/dialogues.js` dan `story.jsx` |
-| Peta, perluasan pulau, dan bangunan | `components/game/island.jsx` dan `construction.jsx` |
-| Bentuk kapal, karakter, alam, dan bangunan 3D | `src/game/models/` |
-| Kamera, kontrol gerak, dan gambar 3D | `src/game/world.js`. Gunakan **Fold All Regions** di VS Code untuk melihat bagian utamanya. |
-| Menu, panel permainan, dan pengaturan | `components/ui/components.jsx`, `hud.jsx` dan `settings.jsx` |
-| Musik dan efek suara | `src/core/audio.js` dan `assets/audio/` |
-| Video, gambar, dan font | `assets/video/`, `assets/images/` dan `assets/fonts/` |
-| Bahasa dan label umum | `src/core/locale.js`. Teks khusus fitur ada di file fitur terkait dengan pola `t('Indonesia', 'English')`. |
+| No. | Fitur | Peran pengguna | Keterangan |
+| --- | --- | --- | --- |
+| 1 | Navigasi multi-tampilan (Pulau 3D, Peta, Daftar, Papan Kanban, Galangan, Jurnal) | Ketua & Anggota | Seluruh layar berbagi satu aplikasi React dengan mesin gambar 3D HTML5 Canvas (WASD, ketuk daratan, joystick sentuh, kamera 360°, serta navigasi keyboard Tab/Enter/Esc). |
+| 2 | Pencarian, penyaringan tugas, dan ringkasan aktivitas | Ketua & Anggota | Cari nama tugas, saring berdasarkan anggota atau status, pantau riwayat aktivitas, kapasitas kerja kru, dan saran pemerataan beban. |
+| 3 | Pembagian tugas nyata, bukti lampiran & peninjauan berjenjang | Ketua & Anggota (Peninjau) | Ketua membagi tugas (termasuk opsi ketua ikut mengerjakan dengan menunjuk anggota sebagai peninjau). Pelaksana mengirim laporan + tautan/lampiran (JPG/PNG/WebP/PDF s.d. 5 MB di IndexedDB) + mini-game verifikasi; pemilik tugas tidak bisa menilai laporannya sendiri. |
+| 4 | Sistem tenggat cerdas, jeda penilaian & visual kerusakan pulau | Ketua & Anggota | Jam tenggat lokal, tombol simulasi **+30 menit**, pop-up pengingat 1 jam sebelum/sesudah tenggat, jeda hitung mundur otomatis saat ditinjau, serta lokasi pulau yang layu saat terlambat (gersang >24 jam) dan pulih setelah disetujui. |
+| 5 | Ruang suara api unggun & obrolan kru antartab | Ketua & Anggota | Diskusi visual di sekitar api unggun dengan audio dua arah (**WebRTC MediaStream**) dan chat sinkron antartab (**BroadcastChannel**, tetap jalan tanpa izin mic), lengkap dengan catatan rapat yang dapat diubah menjadi tugas baru. |
+| 6 | Pertemanan mutual, simulasi multi-peran & dwibahasa (ID/EN) | Semua pengguna | Profil kru dengan 9 avatar, syarat pertemanan mutual, undangan ruang, pintasan **Buka / Main / Tinjau sebagai** dalam satu browser, mode ringan, responsif mobile, serta dukungan bahasa Indonesia & Inggris. |
 
-## Alur kode
+## 4. Teknologi yang Digunakan
 
-- `index.html` memuat script klasik dengan `defer` sesuai urutan yang tertulis. Semua script berbagi lingkup global. Gunakan nama unik untuk fungsi baru dan muat file baru sebelum `src/main.js`.
-- `src/main.js` membuka pelabuhan dan menjalankan pemeriksaan waktu. `components/core/events.jsx` menangani klik, input dan formulir. Cari nilai `data-do` atau `data-form` untuk menelusuri aksi dari tombol ke fungsi.
-- `src/core/state.js` menyimpan data dan progres. `db` memuat semua proyek, `p` adalah proyek aktif, dan `me` adalah anggota yang sedang dimainkan. Setelah perubahan data, panggil `save()`. Gunakan `render()` untuk memperbarui layar permainan.
-- Progres menggunakan kunci localStorage `bloomora-v1`. Lampiran disimpan di IndexedDB `bloomora-reports`. Pertahankan nama ini ketika mengubah struktur data dan uji dengan simpanan lama. Browser memisahkan data berdasarkan protokol, host, dan port.
-- Di CSS, jalur gambar dihitung dari file CSS, misalnya `../assets/images/avatars.webp`. Di JSX dan saat memanggil `Audio`, jalur dihitung dari `index.html`.
+- **Teknologi frontend:** HTML5, CSS3 (modular tokens & responsive layout), JavaScript, **React 18.3.1**, **React DOM 18.3.1**, mesin render 3D **HTML5 Canvas** kustom, **WebRTC** (`MediaStream`), **BroadcastChannel**, dan **esbuild 0.25.12** (build JSX ke bundel klien).
+- **Sumber data:** Data simulasi & penyimpanan lokal persisten di browser menggunakan `localStorage` (kunci `bloomora-v1`) dan `IndexedDB` (basis data `bloomora-reports` untuk lampiran berkas), tanpa ketergantungan backend.
+- **Hosting:** [Nama layanan hosting, mis. Vercel / Netlify / GitHub Pages]
 
-## Mengedit komponen React
+## 5. Alur Pengguna
 
-Buka terminal di folder yang berisi `package.json`. Jalankan `npm ci` satu kali. Ubah JSX di `components/`, lalu jalankan `npm run build` dan muat ulang halaman. `tools/build.mjs` menggabungkan React, ReactDOM, App dan ruang suara ke `src/ui/react.js`. File JSX per fitur dikompilasi ke file JS di `src/` dengan jalur yang sama. Semua layar dirender melalui satu `createRoot`. Aksi formulir, input, dan tombol permainan diteruskan dari App ke `components/core/events.jsx`. Perubahan kecil di satu panel tidak memasang ulang video, lampiran, atau ruang suara.
+1. **Bentuk Kru di Pelabuhan:** Pengguna membuka aplikasi, memilih **Petualangan baru**, membuat profil ketua, mencari/membuat profil teman pada tab **Cari**, menerima pertemanan lewat pintasan **Buka sebagai**, lalu membuat ruang, mengundang teman, menerima undangan, dan memulai pelayaran ke Pulau Sora.
+2. **Bagi Tugas & Uji Tenggat:** Setelah kapal terdampar akibat badai, ketua membuka **Bagi tugas**, menentukan tugas nyata, pelaksana, jam tenggat lokal, estimasi jam, dan bahan kapal (*Papan kayu*, *Poros besi*, atau *Kain kanvas*). Tombol **+30 menit** dapat digunakan untuk melihat pengingat tenggat secara instan.
+3. **Kerjakan Misi & Kirim Laporan:** Melalui **Tugas → Kerjakan** (atau **Main sebagai** anggota), karakter berjalan ke lokasi 3D. Anggota memilih **Kirim hasil**, menulis laporan, menambahkan tautan/lampiran opsional, menyelesaikan mini-game tantangan (mengurutkan papan, menyelaraskan kemudi, atau menjahit layar), lalu mengirim ke peninjau.
+4. **Tinjau, Revisi & Setujui:** Melalui **Tinjau sebagai**, peninjau memeriksa laporan (hitung mundur otomatis dijeda). Peninjau dapat meminta revisi dengan catatan wajib (status *Pembuatan tertunda*, riwayat versi tersimpan) atau menyetujui hasil untuk memberikan 1 bahan kapal dan XP.
+5. **Diskusi di Ruang Suara:** Dari pulau, buka **Suara** untuk masuk ke ruang api unggun, kirim pesan chat, atau pilih **Kru → Buka tab** untuk menguji percakapan suara/chat dua arah antartab dan menyimpan notulen rapat.
+6. **Rakit Kapal & Pulang:** Setelah seluruh bahan terpenuhi dan semua tugas disetujui, buka **Galangan** dan pasang bagian kapal yang rusak pada tanda palu di pantai untuk berlayar pulang ke kota.
 
-Jalankan `npm run test:ui` setelah build untuk memeriksa hasil render React di kedua bahasa. Jalankan `npm test` untuk pengujian logika, berkas, suara dan gambar 3D.
+Panduan detail tersedia di [docs/bermain.md](docs/bermain.md) dan skenario demo 3 menit di [docs/demo-axis.md](docs/demo-axis.md).
 
-## Setelah mengedit
+## 6. Menjalankan Karya
 
-Dari folder utama, jalankan `node tests/run.cjs` jika Node.js tersedia. Pengujian memakai modul bawaan Node.js. `tests/paths.cjs` memeriksa jalur file dan sintaks, `tests/gameplay.cjs` memeriksa aturan permainan, `tests/voice.cjs` menguji dua tab dengan mikrofon dan koneksi tiruan, dan `tests/render.cjs` menjalankan 12 frame dengan kanvas simulasi di memori. Uji tampilan, audio dan unggahan berkas juga di browser.
+Aplikasi sudah memuat hasil build (`src/`) dan seluruh aset lokal (`assets/`), sehingga dapat langsung dijalankan di browser tanpa instalasi paket tambahan.
 
-Di folder hasil ekstraksi ZIP, buka `tests/rtc.html` melalui Live Server. Klik **Buka tab uji** lalu pilih **Uji aliran balik** di tab kedua. Pengujian memeriksa pemutaran dua aliran senyap di browser serta penutupan keduanya. Tidak ada izin mikrofon yang diminta. Untuk memeriksa suara manusia, gunakan headset dan uji mikrofon langsung di game.
+### Cara 1 — Langsung via VS Code Live Server (Direkomendasikan)
 
-Untuk membuat ulang ZIP, jalankan `py tools/package.py` di Windows atau `python3 tools/package.py` di macOS dan Linux. Hasilnya ada di `release/Bloomora.zip`. Jika menambahkan jenis aset baru, perbarui daftar ekstensi di `tools/package.py`. Di repositori hosting, gunakan opsi `--output dist/Bloomora.zip` untuk memperbarui tombol unduh di dalam game.
+1. Buka folder proyek yang berisi `index.html` di VS Code (**File → Open Folder**).
+2. Klik kanan `index.html`, lalu pilih **Open with Live Server**.
+3. Gunakan browser modern (Chrome, Edge, atau Firefox) pada `localhost` atau `127.0.0.1` agar fitur WebRTC/suara dan penyimpanan lokal berjalan optimal.
 
-## Kredit
+### Cara 2 — Server Statis Python
 
-Kode, ikon permainan dan avatar dikembangkan dengan bantuan AI. Video pembuka dirender dari geometri 3D permainan. Musik instrumental dan efek suara dibuat dengan bantuan AI untuk Bloomora. Lisensi React, React DOM, Scheduler, Lucide dan Nunito tersedia di `licenses/`. Periksa ketentuan orisinalitas lomba dan dokumentasikan kontribusi tim sebelum pengumpulan.
+```bash
+# Windows
+py -m http.server 8000 --bind 127.0.0.1
+
+# macOS / Linux
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Lalu buka `http://127.0.0.1:8000` di browser.
+
+### Cara 3 — Pengembangan & Build Ulang (Opsional, Node.js 18+)
+
+Edit sumber JSX pada folder `components/` (bukan file hasil kompilasi di `src/` yang diawali komentar `Generated from`), lalu jalankan:
+
+```bash
+npm ci
+npm run build
+npm test
+npm run test:ui
+```
+
+Untuk membuat paket rilis ZIP: `py tools/package.py` (Windows) atau `python3 tools/package.py` (macOS/Linux).
+
+## 7. Pengujian Fungsional
+
+Pengujian otomatis (`npm test` & `npm run test:ui`) dan pengujian manual lintas tampilan telah dijalankan dengan hasil berikut:
+
+| Skenario | Hasil yang diharapkan | Hasil aktual | Status |
+| --- | --- | --- | --- |
+| Buka menu utama & pelabuhan | Halaman awal, profil, teman, dan ruang tampil tanpa error | 78 tampilan React (ID & EN) serta 66 referensi lokal tervalidasi | Lulus |
+| Coba fitur utama (tugas, revisi, setujui, galangan) | Siklus pembagian tugas, laporan, tantangan, revisi, persetujuan, dan rakit kapal berjalan utuh | Seluruh skenario `tests/gameplay.cjs` & 71 frame render 3D (`tests/render.cjs`) lulus | Lulus |
+| Ruang suara & obrolan antartab | Chat sinkron dan aliran audio dua arah terhubung & tertutup bersih | Uji 2 tab & 3 tab (`tests/voice.cjs`) serta `tests/rtc.html` berjalan sesuai ekspektasi | Lulus |
+| Navigasi papan ketik | Fokus dapat diikuti (`Tab`, `Shift+Tab`, `Enter`, `Esc`, `WASD`, `E`, `M`, `Q`, `R`) | Fokus interaktif dan pintasan kendali berfungsi di seluruh panel | Lulus |
+| Tampilan mobile & responsivitas | Antarmuka adaptif pada layar sempit tanpa tumpang tindih | Formulir kru, HUD, peta, daftar, dan papan tugas responsif (`styles/responsive.css`) | Lulus |
+
+## 8. Tautan Karya
+
+- **Website yang sudah di-deploy:** [https://...]
+- **Repository source code:** https://github.com/krisnado-rizal/Bloomora
+- **Video demo (maksimal 3 menit):** [https://...]
+
+Dokumentasi pendukung di folder `docs/`:
+- [docs/CHECKLIST-PENGUMPULAN.md](docs/CHECKLIST-PENGUMPULAN.md) — Checklist kelengkapan pengumpulan AXIS 2026
+- [docs/PANDUAN-PENGGUNAAN.md](docs/PANDUAN-PENGGUNAAN.md) — Panduan template repository AXIS 2026
+- [docs/bermain.md](docs/bermain.md) — Petunjuk bermain lengkap
+
+
+Pastikan seluruh tautan dapat diakses oleh dewan juri selama penjurian.
+
+## 9. Akun Demonstrasi untuk Juri
+
+Bloomora **tidak memerlukan login atau kredensial akun server**. Seluruh peran (ketua, anggota, dan peninjau) disimulasikan langsung secara lokal di satu browser melalui pintasan **Buka sebagai**, **Main sebagai**, dan **Tinjau sebagai** (serta mode demo terpandu). Dewan juri dapat langsung menguji seluruh fitur menggunakan data contoh tanpa perlu mendaftar.
+
+> Catatan: Apabila suatu saat digunakan pada lingkungan produksi multipengguna lintas perangkat, sistem memerlukan autentikasi, otorisasi peran, dan penyimpanan bersama di server.
+
+## 10. Tim Pengembang
+
+- **Krisnado Rizal Kusuma W.** — Frontend Developer 
+- **Gadang Jatu Mahiswara** — Frontend Developer
+
+
+## 11. Lisensi dan Atribusi
+
+- **Pustaka & Font Pihak Ketiga:** Seluruh teks lisensi untuk **React**, **React DOM**, **Scheduler**, **Lucide Icons**, dan font **Nunito** disertakan secara lengkap di folder [`licenses/`](licenses/).
+- **Aset Media & Grafis:** Video pembuka (`assets/video/voyage.mp4`) dirender dari geometri 3D permainan; aset grafis (`assets/images/`), musik instrumental, dan efek suara (`assets/audio/`) tersimpan lokal sebagai bagian dari proyek Bloomora.
+
+---
+
+**AXIS 2026**  
+*Where Innovation Meets Web Technology.*
