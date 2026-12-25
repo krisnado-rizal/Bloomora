@@ -1,0 +1,725 @@
+/* Logbook, dispatch and reminders */
+.jobBrief,
+.repairNote,
+.sendStage,
+.sectionTitle h2,
+.reportPreview,
+.taskName,
+.paper {
+  overflow-wrap: anywhere;
+}
+.jobBrief > div,
+.repairNote > div,
+.sectionTitle h2,
+.sendStage {
+  min-width: 0;
+}
+.orderForm {
+  gap: 13px;
+}
+.assignment {
+  width: min(485px, 94vw);
+}
+.assignment .sectionTitle {
+  padding-bottom: 11px;
+  margin-bottom: 14px;
+}
+.newIntro,
+.jobBrief,
+.repairNote {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #e2f1df;
+  border: 1px solid #b4cba1;
+  border-radius: 15px;
+  padding: 13px;
+  color: #194e43;
+  box-shadow: inset 0 1px 3px #355a2814;
+}
+.newIntro {
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+.newIntro svg {
+  flex: none;
+}
+.repairNote {
+  color: #804022;
+  background: #ffe5cb;
+  border-color: #e7aa78;
+}
+.repairNote p,
+.jobBrief small {
+  margin: 6px 0 2px;
+  display: block;
+  line-height: 1.5;
+}
+.repairNote .partPic {
+  transform: rotate(-12deg);
+  filter: grayscale(0.5);
+}
+.jobBrief,
+.repairNote {
+  margin: 15px 0;
+}
+.jobBrief > div {
+  line-height: 1.45;
+}
+.orderForm label,
+.orderForm legend {
+  font-weight: 850;
+  font-size: 14px;
+}
+.orderForm input,
+.orderForm select {
+  font-size: 15px;
+  padding: 9px 12px;
+  min-height: 41px;
+}
+.orderForm details summary {
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--leaf);
+  font-weight: 850;
+  padding: 4px 0;
+}
+.orderForm details[open] summary,
+.orderForm details label {
+  margin-bottom: 9px;
+}
+.timePair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+  gap: 11px;
+}
+.timePair input {
+  max-width: 100%;
+  min-width: 0;
+}
+.quickTime {
+  display: flex;
+  gap: 7px;
+  margin-top: -6px;
+}
+.smallChip,
+.smallChip:hover {
+  background: #f7e8c6;
+  color: #72502b;
+  font-size: 12px;
+  border: 1px solid #dab786;
+  border-radius: 9px;
+  padding: 5px 9px;
+  box-shadow: 0 1px #c6a679;
+}
+.smallChip:hover {
+  background: #ffeab4;
+}
+.rewards {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.rewards legend {
+  margin-bottom: 7px;
+}
+.rewards > div,
+.shipStrip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.rewards label {
+  position: relative;
+  cursor: pointer;
+}
+.rewards input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+  z-index: 1;
+}
+.rewards label > span,
+.shipBox {
+  background: linear-gradient(#fffff7, #fff0ce);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1px solid #ce9f69;
+  box-shadow:
+    inset 0 2px #fffffa,
+    0 2px #ab733d;
+  color: #53371a;
+  gap: 4px;
+  line-height: 1.25;
+}
+.rewards label > span {
+  flex-direction: column;
+  font-size: 13px;
+  gap: 1px;
+  height: 100%;
+}
+.rewards label small {
+  font-size: 12px;
+}
+.rewards input:checked + span,
+.shipBox.doneBox {
+  border-color: #29736a;
+  background: linear-gradient(#ecfff2, #d5efdb);
+  color: #13483d;
+  box-shadow:
+    inset 0 0 0 1px #267869,
+    0 2px #175b4e;
+}
+.rewards input:checked + span:before {
+  content: '✓';
+  font-weight: 1000;
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  background: #127363;
+  border-radius: 50%;
+  color: #fff;
+  padding: 1px 4px;
+}
+.rewards input:focus-visible + span {
+  outline: 3px solid #d08528;
+  outline-offset: 3px;
+}
+.suggestion,
+.sendStage,
+.jobDate > span,
+.material {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.suggestion {
+  font-size: 13px;
+  color: #6c5032;
+  font-weight: 750;
+}
+.formFinish {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.formFinish .green {
+  flex: 1;
+  min-height: 46px;
+}
+#workload:empty {
+  display: none;
+}
+.sendStage {
+  font-weight: 850;
+  margin: 10px auto 16px;
+}
+.sendStage b {
+  color: #fff8e2;
+  font-size: 13px;
+  border-radius: 10px;
+  background: #137166;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+.reportPreview {
+  padding: 13px;
+  background: #ffecc0;
+  border: 1px solid #ecd4a1;
+  border-radius: 10px;
+  white-space: pre-wrap;
+  max-height: 24dvh;
+  overflow: auto;
+}
+#submitGame small {
+  display: block;
+  margin-block: 5px;
+  overflow-wrap: anywhere;
+}
+#submitGame .green {
+  margin-top: 13px;
+}
+#reportStep[hidden],
+#submitGame[hidden],
+sup[hidden] {
+  display: none !important;
+}
+.ledgerTop {
+  display: grid;
+  grid-template-columns: minmax(224px, 0.85fr) minmax(470px, 1.5fr);
+  gap: 16px;
+  align-items: center;
+  padding: 17px 19px;
+  margin: 16px 0;
+  background:
+    repeating-linear-gradient(179deg, #66331109 0px, transparent 2px 14px),
+    linear-gradient(132deg, #fae3ac, #f4d8a4);
+  border: 1px solid #c58b48;
+  border-radius: 19px;
+  box-shadow:
+    0 2px #c28c50,
+    inset 0 2px #fff4cd;
+}
+.shipIntro {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #623d1e;
+}
+.shipIntro > svg {
+  flex: none;
+}
+.shipIntro b {
+  font-size: 18px;
+}
+.shipIntro small,
+.shipBox small,
+.taskName small {
+  font-size: 13px;
+  font-weight: 700;
+  display: block;
+  margin-top: 3px;
+}
+.shipBox {
+  justify-content: center;
+  gap: 8px;
+  text-align: left;
+  font-size: 15px;
+  padding: 11px 6px;
+}
+.shipBox:hover {
+  background: #fff9e2;
+  transform: translateY(-1px);
+}
+.ledgerNav,
+.ledgerSub,
+.jobDo,
+.switchList {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.ledgerNav {
+  justify-content: space-between;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.ledgerNav .tools {
+  flex: 1;
+  min-width: 248px;
+  display: grid;
+  grid-template-columns: 1fr minmax(120px, 0.63fr);
+  gap: 8px;
+  max-width: 570px;
+  margin: 0;
+}
+.ledgerNav .tools input {
+  padding-left: 38px;
+}
+.ledgerNav .tools input,
+.ledgerNav .tools select,
+.ledgerNav #statusFilter {
+  width: 100%;
+  min-height: 43px;
+  max-width: none;
+  min-width: 0;
+}
+.ledgerNav #statusFilter {
+  width: auto;
+}
+.ledgerSub {
+  justify-content: space-between;
+  margin: 18px 0 12px;
+  color: #6d4929;
+}
+.ledgerSub button {
+  font-size: 14px;
+}
+.switchList {
+  gap: 2px;
+  border: 1px solid #cda366;
+  border-radius: 14px;
+  background: #f1deba;
+  padding: 4px;
+  box-shadow: inset 0 1px 4px #6f421629;
+}
+.switchList button {
+  background: none;
+  font-size: 14px;
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: #683f18;
+  box-shadow: none;
+}
+.switchList .active {
+  background: #fffbea;
+  color: #165e58;
+  box-shadow: 0 2px 3px #7a481537;
+}
+.taskList {
+  display: grid;
+  gap: 11px;
+}
+.listRow {
+  display: grid;
+  grid-template-columns:
+    minmax(160px, 1.6fr) minmax(142px, 0.73fr) minmax(103px, 0.48fr)
+    minmax(169px, 0.75fr);
+  align-items: center;
+  gap: 13px;
+  background: #fffdf2;
+  border: 1px solid #e0c196;
+  box-shadow: 0 2px 0 #dfbb86;
+  border-radius: 17px;
+  padding: 12px 15px;
+}
+.listRow.urgent,
+.listRow.expired {
+  border-left: 5px solid #d58436;
+}
+.listRow.expired {
+  border-left-color: #b6432b;
+}
+.jobName,
+.jobName:hover,
+.openJob,
+.openJob:hover {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  color: var(--ink);
+  padding: 4px;
+  min-width: 0;
+}
+.jobName {
+  text-align: left;
+  display: flex;
+  justify-content: start;
+  gap: 12px;
+}
+.jobName .avatar {
+  flex: none;
+  border: 1px solid #d4a65e;
+  background: #fbe0a5;
+}
+.jobName:hover b,
+.openJob:hover {
+  color: var(--green);
+  text-decoration: underline;
+}
+.taskName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.taskName b {
+  font-weight: 900;
+  font-size: 16px;
+}
+.jobDate {
+  font-size: 14px;
+  font-weight: 800;
+}
+.countdown {
+  display: block;
+  color: #1e7266;
+  font-size: 13px;
+  font-weight: 850;
+  margin-top: 5px;
+}
+.countdown.quiet {
+  color: #725f48;
+}
+.countdown.expired,
+.countdown.urgent {
+  color: #ad4326;
+}
+.jobDo {
+  justify-content: end;
+  gap: 4px;
+}
+.jobDo .green,
+.jobDo .soft {
+  max-width: 100%;
+  font-size: 13px;
+  padding: 9px 14px;
+  overflow-wrap: anywhere;
+  min-height: 39px;
+}
+.hud .clockMenu {
+  position: relative;
+}
+.clockMenu sup {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  padding: 2px 5px;
+  line-height: 1.1;
+  border: 1px solid white;
+  color: white;
+  background: #c04425;
+  font-size: 12px;
+  border-radius: 99px;
+}
+.deadlineToast {
+  display: flex;
+  position: fixed;
+  inset: 100px 19px auto auto;
+  margin: 0;
+  align-items: start;
+  gap: 12px;
+  width: min(336px, 90vw);
+  max-height: 45dvh;
+  overflow-y: auto;
+  z-index: 1000;
+  background: linear-gradient(140deg, #fff9db, #ffe4b3);
+  box-shadow:
+    inset 0 0 0 3px #ffefc9,
+    0 4px 0 #8b4a21,
+    0 14px 28px #3c210642;
+  border: 2px solid #c47b38;
+  border-radius: 20px;
+  padding: 17px;
+  color: #713c17;
+  font-size: 15px;
+  text-align: left;
+}
+.deadlineToast svg {
+  flex: none;
+}
+.deadlineToast p {
+  color: #4e3621;
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 850;
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+}
+.deadlineToast small {
+  color: #904426;
+  font-size: 13px;
+  display: block;
+  margin-top: 3px;
+  font-weight: 800;
+}
+.deadlineToast .more {
+  margin: 5px 0 0;
+  padding: 0;
+  font-size: 13px;
+  text-decoration: underline;
+}
+.dismissWarning,
+.dismissWarning:hover {
+  background: #ffeabc;
+  padding: 5px;
+  color: #793e18;
+  margin-left: auto;
+  border-radius: 50%;
+  min-width: 34px;
+}
+.hud .markers .jobPin {
+  padding: 7px 10px !important;
+  gap: 5px;
+}
+.hud .markers .jobPin.cleared {
+  background: #def4bd;
+  color: #235934;
+}
+.hud .markers .jobPin span {
+  max-width: 142px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.howTo {
+  padding-left: 21px;
+  line-height: 1.5;
+}
+.howTo li {
+  margin: 12px 0;
+}
+@media (min-width: 900px) {
+  .hud .markers:not(.dense) .mark.jobPin span {
+    display: block !important;
+  }
+  .overlay .deadlineToast {
+    inset: auto 24px 30px auto;
+  }
+}
+@media (max-width: 960px) {
+  .ledgerTop {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .listRow {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .listRow > .jobName {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .listRow > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .ledgerNav .tools {
+    order: 3;
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .ledgerTop {
+    padding: 12px 9px;
+  }
+  .ledgerNav {
+    gap: 7px;
+    margin-top: 16px;
+  }
+  .shipBox {
+    flex-direction: column;
+    font-size: 13px;
+    text-align: center;
+    gap: 1px;
+  }
+  .shipBox small {
+    font-size: 11px;
+  }
+  .shipBox > svg {
+    display: none;
+  }
+  .shipIntro b {
+    font-size: 16px;
+  }
+  .shipIntro small,
+  .taskName small {
+    font-size: 12px;
+  }
+  .shipIntro {
+    gap: 8px;
+  }
+  .switchList button {
+    font-size: 12px;
+    gap: 4px;
+    padding: 8px;
+  }
+  .ledgerNav #statusFilter {
+    flex: 1;
+    max-width: 53%;
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .ledgerNav .tools {
+    min-width: 0;
+  }
+  .ledgerNav .tools select,
+  .ledgerNav .tools input {
+    font-size: 14px;
+  }
+  .shipStrip {
+    gap: 6px;
+  }
+  .listRow {
+    padding: 10px;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .jobName {
+    gap: 6px;
+    padding: 0;
+  }
+  .jobName .avatar {
+    width: 33px !important;
+    overflow: hidden;
+  }
+  .jobDate {
+    font-size: 12px;
+  }
+  .jobDo .green,
+  .jobDo .soft {
+    max-width: 115px;
+    font-size: 12px;
+    padding: 8px;
+  }
+  .taskName b {
+    font-size: 14px;
+  }
+  .listRow .tag {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .timePair input {
+    font-size: 14px;
+    padding-inline: 5px;
+  }
+  .rewards label > span {
+    padding: 8px 3px;
+    font-size: 12px;
+  }
+  .assignment {
+    padding: 17px;
+  }
+  .rewards > div {
+    gap: 6px;
+  }
+  .orderForm {
+    gap: 10px;
+  }
+  .quickTime .smallChip {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .deadlineToast {
+    inset: auto 4vw 21px auto;
+    width: 92vw;
+    max-height: 31dvh;
+  }
+  dialog .deadlineToast {
+    inset: 13px 4vw auto auto;
+  }
+  .hud .markers .mark.jobPin {
+    padding: 7px !important;
+  }
+  .hud .markers .mark.jobPin.target span {
+    display: block;
+    max-width: 96px;
+  }
+}
+@media (max-width: 370px) {
+  .listRow {
+    grid-template-columns: 1fr;
+  }
+  .listRow > :nth-child(3) {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+  }
+  .jobName .avatar {
+    display: none;
+  }
+  .jobDo {
+    justify-content: space-between;
+  }
+  .jobDo .green {
+    max-width: none;
+    flex: 1;
+  }
+  .switchList button svg {
+    display: none;
+  }
+  .shipBox {
+    font-size: 12px;
+  }
+  .ledgerNav #statusFilter {
+    max-width: 45%;
+  }
+}

@@ -1,0 +1,495 @@
+/* Keep native scroll and keyboard navigation, without the browser gutter. */
+html body :is(dialog, dialog *, main, main *, #port, #port *) {
+  scrollbar-width: none;
+}
+:is(dialog, dialog *, main, main *, #port, #port *)::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+dialog[open] {
+  overscroll-behavior: contain;
+}
+dialog:not(.voyage, .buildingShot, .voiceRoom) {
+  max-height: calc(
+    100dvh - 39px - env(safe-area-inset-top) - env(safe-area-inset-bottom)
+  );
+}
+dialog .sectionTitle button.icon {
+  flex: none;
+}
+dialog.assignment {
+  padding-top: 0;
+  padding-bottom: 0;
+  scroll-padding-block: 78px;
+}
+.assignment .sectionTitle {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-block: 15px 11px;
+  background: #fff8e4;
+}
+.assignment .formFinish {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  margin-top: 0;
+  padding: 10px 0 18px;
+  background: #fff4d7;
+  border-top: 1px dashed #d3ac74;
+}
+.assignment .formFinish .green {
+  min-height: 43px;
+}
+.orderChoices {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: none;
+}
+.orderChoices legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+.orderChoices > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.orderChoices label {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  max-width: 100%;
+}
+.orderChoices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.orderChoices label > span {
+  display: flex;
+  align-items: center;
+  padding: 5px 11px;
+  gap: 6px;
+  min-height: 40px;
+  box-shadow: 0 2px 0 #cb9e62;
+  background: linear-gradient(#fffdf5, #ffedc5);
+  border: 1px solid #c9a374;
+  border-radius: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.orderChoices input:checked + span {
+  background: linear-gradient(#e2f9e6, #c9ead5);
+  border: 1px solid #23836d;
+  color: #115b49;
+  box-shadow:
+    inset 0 0 0 1px #23836d,
+    0 2px 0 #226e5c;
+}
+.orderChoices:not(.orderRank) input:checked + span:after {
+  content: '✓';
+  font-weight: 1000;
+  color: #10735c;
+}
+.orderChoices input:focus-visible + span {
+  outline: 3px solid #208ad1;
+  outline-offset: 2px;
+}
+.orderOptions {
+  display: grid;
+  grid-template-columns: minmax(95px, 0.85fr) minmax(218px, 2fr);
+  gap: 12px;
+}
+.orderRank label {
+  flex: 1;
+}
+.orderRank label > span {
+  justify-content: center;
+  padding-inline: 4px;
+  min-height: 41px;
+}
+.orderForm .rewards label {
+  min-width: 0;
+}
+.orderForm .rewards small,
+.orderForm .rewards b,
+.shipBox span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.orderForm .timePair input {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+.orderForm .quickTime {
+  flex-wrap: wrap;
+}
+.orderForm .quickTime button {
+  min-height: 33px;
+  flex: 1;
+}
+@media (max-width: 780px) {
+  #port.at-title .manifest {
+    padding-top: min(43dvh, 82vw, max(174px, calc(100dvh - 443px)));
+  }
+  #port.at-title .titleActions {
+    gap: 11px;
+  }
+  #port .portTools {
+    top: max(11px, env(safe-area-inset-top));
+    right: max(11px, env(safe-area-inset-right));
+  }
+  #port.at-hub .manifest,
+  #port.at-signup .manifest {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .hud .dock {
+    bottom: max(13px, calc(6px + env(safe-area-inset-bottom)));
+  }
+  .hud .bank,
+  .hud .user {
+    top: max(var(--pad), env(safe-area-inset-top));
+  }
+  .hud .dock .slot {
+    min-width: 0;
+    flex: 1;
+  }
+  .hud .dock:not(:has([data-do='shop'])) {
+    width: min(94vw, 395px);
+  }
+  .hud .dock .slot > span {
+    white-space: nowrap;
+  }
+  .hud .dock .slot > svg {
+    height: 27px;
+    width: 27px;
+  }
+  .hud .tracker {
+    max-width: 46vw;
+  }
+  .hud .tracker .trackTask,
+  .hud .tracker .green {
+    overflow-wrap: anywhere;
+  }
+  .hud .councilHUD {
+    max-width: 45vw;
+  }
+  .hud .user,
+  .hud .title,
+  .hud .bank,
+  .hud .toolsLeft {
+    min-width: 0;
+  }
+  .hud .mark span {
+    max-width: 85px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hud .camera .icon {
+    min-width: 34px;
+  }
+  body :is(input:not([type='radio'], [type='checkbox']), select, textarea) {
+    font-size: 16px;
+  }
+  .sheet .pageHeading > div,
+  .sheet .tools,
+  .playerLine,
+  .sheet .tools label,
+  .jobName,
+  .jobDo,
+  .reportGrid section {
+    min-width: 0;
+  }
+  .sheet .pageHeading .project {
+    overflow-wrap: anywhere;
+  }
+  .sheet .pageHeading .row button:not(.icon) {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  main .sheet {
+    margin-bottom: env(safe-area-inset-bottom);
+  }
+  :is(
+      .teamGrid,
+      .sheet,
+      .jobBrief,
+      .playerLine,
+      .tagName,
+      .paper,
+      .pick,
+      .newIntro,
+      .friendHub,
+      .summaryMinutes
+    )
+    :is(b, strong, small, .fill) {
+    overflow-wrap: anywhere;
+  }
+  .sheet .ledgerNav .tools {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    flex: 1 1 100%;
+    order: 3;
+  }
+  .sheet .ledgerNav .tools label {
+    flex: 1;
+    min-width: 0;
+  }
+  .sheet .ledgerNav .tools #who {
+    width: 100%;
+    min-width: 0;
+  }
+  .sheet .ledgerNav .tools input {
+    width: 100%;
+    min-width: 0;
+  }
+  .sheet .ledgerNav .switchList {
+    flex: 0 0 auto;
+  }
+  .sheet .ledgerNav #statusFilter {
+    min-width: 0;
+    flex: 1;
+  }
+  .jobDo {
+    flex-wrap: wrap;
+  }
+  .hud .title strong {
+    display: block;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+}
+@media (max-width: 560px) {
+  dialog:not(.voiceRoom, .voyage, .buildingShot) {
+    width: min(94vw, 480px);
+    padding-inline: 15px;
+    border-radius: 20px;
+  }
+  dialog:not(.voiceRoom, .voyage, .buildingShot) .sectionTitle h2 {
+    font-size: 19px;
+  }
+  dialog:not(.voiceRoom) .sectionTitle button.icon {
+    width: 37px;
+    height: 37px;
+  }
+  dialog .actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .orderForm .timePair {
+    gap: 7px;
+  }
+  .orderForm .timePair input {
+    font-size: 16px;
+    padding-inline: 4px;
+  }
+  .orderForm .timePair label {
+    min-width: 0;
+    font-size: 13px;
+  }
+  .orderForm .rewards > div {
+    gap: 6px;
+  }
+  .orderForm .rewards label small {
+    font-size: 11px;
+  }
+  .orderForm .quickTime button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .orderForm .newIntro,
+  .assignment .newIntro {
+    font-size: 13px;
+    padding: 9px;
+    gap: 7px;
+  }
+  .orderOptions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .orderForm
+    :is(
+      input[type='text'],
+      input[name='title'],
+      textarea,
+      input[type='number']
+    ) {
+    font-size: 16px;
+  }
+  .orderForm .formFinish .green {
+    flex: 1;
+  }
+  .orderForm .rewards > div[style*='--sections:1'] label > span {
+    flex-direction: row;
+    gap: 8px;
+    justify-content: center;
+  }
+  .orderForm .rewards > div[style*='--sections:1'] label small {
+    font-size: 13px;
+  }
+  .assignment .sectionTitle,
+  .assignment .formFinish {
+    padding-block: 11px 12px;
+  }
+  .hud .dock .slot {
+    font-size: clamp(10px, 3vw, 12px);
+  }
+  .hud .toolsLeft {
+    bottom: calc(182px + env(safe-area-inset-bottom));
+  }
+  .hud .camera,
+  .hud #stick {
+    bottom: calc(91px + env(safe-area-inset-bottom));
+  }
+  .hud .camera .icon {
+    height: 36px;
+  }
+  .sheet .ledgerNav .switchList button {
+    padding-inline: 7px;
+  }
+  .sheet .shipBox .partPic {
+    display: grid;
+    place-items: center;
+  }
+  .sheet .pageHeading .row {
+    flex-wrap: nowrap;
+  }
+  .sheet .project {
+    text-align: left;
+  }
+  .callRow .crewSwitch {
+    min-width: 0;
+  }
+}
+@media (max-width: 370px) {
+  .orderForm .quickTime .smallChip {
+    font-size: 11px;
+  }
+  .orderForm .timePair {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .orderForm .timePair input {
+    font-size: 14px;
+  }
+  .hud .tracker {
+    width: 44vw;
+  }
+  .hud .title {
+    max-width: 45vw;
+  }
+  .hud .councilHUD .panel {
+    padding: 0 5px;
+  }
+  .hud .bank {
+    gap: 0;
+  }
+  .sheet .ledgerNav .switchList svg {
+    display: none;
+  }
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  #port.at-title .manifest {
+    width: min(48vw, 435px);
+    padding: 0 14px;
+  }
+  #port.at-title .titleActions {
+    gap: 7px;
+  }
+  #port.at-title .titleActions button {
+    min-height: 36px;
+    font-size: 15px;
+    padding-block: 5px;
+  }
+  #port.at-title .masthead {
+    margin-bottom: 18px;
+  }
+  #port.at-title .pennon {
+    font-size: 11px;
+  }
+  #port.at-title .masthead h1 {
+    font-size: min(9vw, 15dvh);
+  }
+  #port.at-title {
+    padding: 12px 3vw;
+    display: flex;
+    align-items: safe center;
+    justify-content: flex-end;
+  }
+  .hud .dock:not(:has([data-do='shop'])) {
+    width: min(43vw, 310px);
+  }
+  .hud .tracker .green {
+    margin-top: 4px;
+    min-height: 30px;
+  }
+  .hud .tracker .trackTask {
+    max-height: 40px;
+    overflow: hidden;
+  }
+  .hud .councilHUD {
+    top: 68px;
+  }
+  .hud .dock .slot {
+    width: 50px;
+    font-size: 10px;
+  }
+  .hud .toolsLeft {
+    bottom: 10px;
+  }
+  .hud .camera {
+    bottom: 10px;
+    width: auto;
+  }
+}
+
+/* Crew review and assignment */
+#root,
+#app {
+  display: contents;
+}
+.reviewChoice {
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #e6f5db, #f8fae8);
+  border: 1px solid #a3c594;
+  border-radius: 15px;
+  box-shadow: inset 0 2px 3px #64965918;
+}
+.reviewChoice small,
+.reviewerName {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #266951;
+  font-size: 13px;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.reviewChoice small svg,
+.reviewerName svg {
+  flex-shrink: 0;
+}
+.orderForm .reviewerName {
+  margin: 0;
+}
+.orderChoices label span b {
+  font-weight: 800;
+  min-width: 0;
+}
+.waitingReview {
+  margin: 10px 0 18px;
+}
+.waitingReview button,
+.jobDo button,
+.trackTask {
+  overflow-wrap: anywhere;
+}

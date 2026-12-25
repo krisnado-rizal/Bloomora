@@ -1,0 +1,347 @@
+/* Gathering and team overview */
+.councilHUD {
+  left: var(--pad);
+  top: calc(var(--pad) + 98px);
+  display: grid;
+  gap: 11px;
+  justify-items: start;
+}
+.councilHUD .panel {
+  height: 46px;
+  padding: 0 14px 0 11px;
+  font-size: 15px;
+  font-weight: 900;
+  gap: 7px;
+}
+.councilHUD .callBell {
+  padding-left: 6px;
+}
+.councilHUD .ringing {
+  background: linear-gradient(#ffe19c, #ffb058);
+  color: #753a16;
+}
+.councilHUD .ringing .art {
+  animation: ring 2.7s infinite;
+}
+@keyframes ring {
+  0%,
+  25%,
+  100% {
+    transform: rotate(0);
+  }
+  6%,
+  18% {
+    transform: rotate(-15deg);
+  }
+  12% {
+    transform: rotate(15deg);
+  }
+}
+.fromMeet {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #dbf3e8;
+  color: #194f33;
+  margin: 0;
+}
+.agenda,
+.bubble p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.agenda {
+  max-height: 90px;
+  overflow: auto;
+}
+.thread {
+  flex: 1 1 190px;
+  background: #ecf3f2;
+  border-radius: 16px;
+  padding: 12px;
+  overflow-y: auto;
+  max-height: 310px;
+  min-height: 156px;
+  overscroll-behavior: contain;
+}
+.bubble {
+  display: flex;
+  align-items: start;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.bubble.self {
+  flex-direction: row-reverse;
+}
+.bubble div {
+  padding: 6px 10px;
+  background: #fffdfa;
+  border-radius: 4px 12px 12px;
+  min-width: 0;
+}
+.bubble.self div {
+  border-radius: 12px 4px 12px 12px;
+  background: #c2f1df;
+}
+.bubble p {
+  margin: 1px 0;
+  color: #184847;
+}
+.bubble small {
+  font-size: 11px;
+  margin: 0;
+  color: #496562;
+}
+.statsBtns,
+.questSummary {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 9px;
+}
+.statsBtns {
+  flex-wrap: wrap;
+}
+dialog details {
+  margin: 14px 0;
+}
+dialog summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+.questSummary {
+  background: #ffffff;
+  padding: 14px 16px;
+  border: 1px solid #dbeae6;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 14px;
+}
+.questSummary > div {
+  flex: 1 1 190px;
+}
+.questSummary .bar,
+.reportGrid .bar {
+  margin: 4px 0;
+}
+.questSummary .soft {
+  padding: 8px 12px;
+}
+.reportGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.reportGrid .spread {
+  margin: 8px 0;
+}
+.reportGrid strong {
+  font-size: 27px;
+  color: #196442;
+}
+.reportGrid p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+.statsBtns {
+  margin: 13px 0 2px;
+}
+.statsBtns button {
+  padding: 7px 10px;
+}
+.contributor {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid #dbeae6;
+  padding: 8px 0;
+}
+.contributor small {
+  display: block;
+}
+.summaryMinutes {
+  max-height: 260px;
+  overflow: auto;
+  margin: 10px 0 18px;
+  border-bottom: 1px solid #dbeae6;
+}
+.logTitle {
+  margin: 20px 0 14px;
+}
+@media (max-width: 780px) {
+  .councilHUD {
+    top: 144px;
+    gap: 8px;
+  }
+  .councilHUD .panel {
+    font-size: 12px;
+    gap: 5px;
+    padding: 0 9px;
+    height: 36px;
+    border-radius: 14px;
+  }
+  .councilHUD .art {
+    width: 25px !important;
+  }
+  .councilHUD .panel svg {
+    width: 16px;
+  }
+  .reportGrid {
+    grid-template-columns: 1fr;
+  }
+  .reportGrid section {
+    padding: 12px;
+  }
+  .questSummary {
+    gap: 8px;
+    padding: 10px;
+  }
+  .questSummary > div {
+    flex-basis: 100%;
+  }
+  .questSummary .soft {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .questSummary > span {
+    font-size: 12px;
+  }
+}
+@media (max-height: 570px) {
+  .councilHUD {
+    top: 82px;
+  }
+  .councilHUD .panel {
+    height: 35px;
+    font-size: 12px;
+  }
+  .councilHUD .art {
+    width: 23px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .councilHUD .ringing .art {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .sheet .pageHeading {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .sheet .pageHeading > div:first-child {
+    flex: 1 1 120px;
+  }
+  .sheet .pageHeading .project {
+    max-width: 36vw;
+  }
+  .sheet .pageHeading > .row {
+    gap: 5px;
+  }
+  .sheet .pageHeading .row button:first-child {
+    white-space: normal;
+    max-width: 132px;
+  }
+  .sheet .tools {
+    width: 100%;
+  }
+  .sheet .tools input,
+  .sheet .tools select {
+    min-width: 0;
+  }
+  .questSummary .soft {
+    white-space: normal;
+  }
+  .toolsWrap .soft {
+    margin-left: auto;
+  }
+}
+.title small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  min-width: 0;
+  white-space: pre;
+}
+.title small span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.title strong {
+  max-width: 100%;
+}
+.title {
+  width: fit-content;
+  max-width: min(30vw, 340px);
+}
+.mark {
+  white-space: nowrap;
+}
+@media (min-width: 781px) and (max-width: 990px) {
+  .title {
+    left: 46%;
+    max-width: 26vw;
+  }
+  .fold {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 780px) {
+  .title {
+    max-width: min(45vw, 210px);
+  }
+  .title small {
+    font-size: 10px;
+    gap: 1px;
+  }
+  .councilHUD {
+    top: 141px;
+  }
+}
+@media (max-width: 480px) {
+  .title {
+    width: calc(100vw - 197px);
+    max-width: 168px;
+  }
+  .mark {
+    font-size: 10px;
+    padding: 4px 6px;
+    gap: 3px;
+  }
+  .mark svg {
+    width: 13px;
+    height: 13px;
+  }
+  .mark i {
+    min-width: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .title strong {
+    font-size: 13px;
+  }
+  .title strong svg {
+    width: 13px;
+  }
+  .tracker {
+    width: 148px;
+  }
+  .councilHUD .panel {
+    height: 33px;
+  }
+}
+@media (max-height: 570px) {
+  .councilHUD {
+    top: 82px;
+  }
+}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <title>Bloomora · Tes suara antartab</title>
+  <h1>Tes suara antartab</h1>
+  <p>
+    Dua aliran senyap tanpa akses mikrofon. Setelah membuka tab kedua, tekan
+    tombol di sana. Kedua tab akan memeriksa pemutaran dan penghentian jalur
+    audio.
+  </p>
+  <button type="button" disabled>Menyiapkan</button>
+  <p role="status">Siap</p>
+  <script src="../src/team/voice.js"></script>
+  <script src="../src/team/channel.js"></script>
+  <script>
+    const t = (id) => id,
+      uid = () => Math.random().toString(36).slice(2),
+      db = { en: false }
+    const button = document.querySelector('button'),
+      info = document.querySelector('[role=status]')
+    const guest = voiceGuestKey,
+      project = { members: [{ name: 'A' }, { name: 'B' }], active: 0, lead: 0 },
+      meeting = { attendees: [0], messages: [] }
+    function markAttendance(r, i) {
+      r.attendees.push(i)
+    }
+    function appendChat(r, m, text) {
+      r.messages.push({ m, text })
+      return true
+    }
+    let ctx,
+      source,
+      player,
+      local = false,
+      remote = false,
+      opened = false,
+      done = false
+    const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+    const room = startCrewChannel({
+      project,
+      meeting,
+      guest,
+      inputDevice: () => ({
+        getUserMedia: async () => {
+          // No signal source is connected. Never request device permissions.
+          source = ctx.createMediaStreamDestination()
+          return source.stream
+        },
+      }),
+      createPlayback: () => {
+        player = new Audio()
+        return player
+      },
+      closed: () => finish(),
+      notice: (m) => {
+        if (m) info.textContent = m
+      },
+      refresh() {
+        if (!opened && guest && room.connected) {
+          button.textContent = 'Uji aliran balik'
+          button.disabled = false
+        }
+        if (
+          meeting.messages.some(
+            (row) => row.m !== project.active && row.text === 'ok',
+          )
+        )
+          remote = true
+      },
+    })
+    if (!guest) {
+      button.textContent = 'Buka tab uji'
+      button.disabled = false
+    }
+    async function finish() {
+      if (done) return
+      done = true
+      room.dispose()
+      await ctx?.close()
+      const stopped =
+        source?.stream
+          .getTracks()
+          .every((track) => track.readyState === 'ended') && !player?.srcObject
+      info.textContent =
+        local && remote && stopped
+          ? 'Lulus · Dua tab memutar aliran senyap dan semua jalur ditutup'
+          : 'Belum lulus · Lokal ' +
+            local +
+            ', lawan ' +
+            remote +
+            ', berhenti ' +
+            stopped
+    }
+    button.onclick = async () => {
+      button.disabled = true
+      opened = true
+      ctx = new AudioContext()
+      if (!guest) room.openGuest(1)
+      await ctx.resume()
+      await room.mesh.toggleMic()
+      const end = performance.now() + 45000
+      while (!done && performance.now() < end) {
+        if (room.mesh.quiet) room.mesh.toggleListening()
+        if (
+          !local &&
+          player &&
+          player.currentTime > 0.25 &&
+          !player.paused &&
+          player.srcObject?.active
+        ) {
+          local = true
+          room.sendMessage('ok')
+        }
+        info.textContent =
+          'Peserta ' +
+          room.members.length +
+          ' · jalur langsung ' +
+          room.members.every((r) => r.direct) +
+          ' · durasi ' +
+          (player?.currentTime || 0).toFixed(2) +
+          ' · tab lain siap ' +
+          remote
+        if (local && remote && !guest) {
+          await pause(400)
+          break
+        }
+        await pause(250)
+      }
+      await finish()
+    }
+    window.addEventListener('pagehide', finish)
+  </script>
+</html>

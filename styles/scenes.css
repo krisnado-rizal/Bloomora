@@ -1,0 +1,159 @@
+/* The same 3D canvas stays behind the story and construction controls. */
+body.cutscene header,
+body.cutscene aside {
+  visibility: hidden;
+}
+dialog.voyage,
+dialog.buildingShot {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  box-shadow: none;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  border-radius: 0;
+  padding: clamp(16px, 3vw, 36px);
+  overflow: auto;
+}
+dialog.voyage[open],
+dialog.buildingShot[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+dialog.voyage::backdrop,
+dialog.buildingShot::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.buildPlaque {
+  margin-top: auto;
+  width: 405px;
+  padding: 14px 18px;
+}
+.buildPlaque h2 {
+  font-size: 18px;
+}
+.buildPlaque small {
+  margin: 0;
+}
+.buildPlaque button {
+  margin-left: auto;
+}
+.buildPlaque progress {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: #ebcc9d;
+  height: 9px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.buildPlaque progress::-webkit-progress-bar {
+  background: #ebcc9d;
+}
+.buildPlaque progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #30875b, #89ca59);
+}
+.expBanner {
+  padding: 12px 16px;
+  background: #dff1c9;
+  border-radius: 16px;
+  color: #295839;
+}
+.expBanner > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.expBanner h3,
+.expBanner small {
+  margin: 0;
+}
+.expBanner b {
+  font-size: 14px;
+}
+.expBanner .bar {
+  margin: 9px 0;
+}
+.expBanner small {
+  color: #336047;
+}
+.lotGlyph {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-weight: 900;
+  color: #207553;
+  background: #daedbc;
+  border-radius: 12px;
+}
+.councilHUD .tripBtn {
+  padding-left: 8px;
+}
+@media (max-width: 1050px) {
+  .mark.outer:not(.target):not(:focus-visible):not(:hover) span {
+    display: none;
+  }
+  .mark.outer:not(.target) {
+    padding: 5px;
+  }
+}
+.panorama .placing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+@media (min-width: 781px) and (max-width: 1050px) {
+  .councilHUD {
+    grid-template-columns: repeat(2, auto);
+    gap: 8px 6px;
+  }
+  .councilHUD .panel {
+    height: 37px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  .councilHUD .panel .art {
+    width: 24px !important;
+  }
+  .councilHUD .tripBtn {
+    grid-row: 2;
+    grid-column: 1;
+  }
+}
+@media (max-width: 600px) {
+  .markers.expanded .mark {
+    font-size: 10px;
+    padding: 4px 5px;
+    gap: 2px;
+  }
+  .markers.dense .mark:not(:focus-visible):not(:hover):not(.target) span,
+  .markers.expanded .mark:not(:focus-visible):not(:hover).target span {
+    display: none;
+  }
+  .markers.expanded .mark:not(.outer):not(.target) svg {
+    display: none;
+  }
+  .markers.dense .mark:not(.outer):not(.target) svg {
+    display: block;
+  }
+  .markers.expanded .mark.outer {
+    padding: 6px;
+  }
+  .panorama .placing {
+    font-size: 12px;
+  }
+  .panorama .placing .green {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}

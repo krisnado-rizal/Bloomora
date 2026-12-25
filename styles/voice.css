@@ -1,0 +1,843 @@
+body.voiceGuest {
+  min-height: 100dvh;
+  background:
+    linear-gradient(#17344572, #132f3dc7),
+    url(../assets/images/harbor.webp) center/cover;
+}
+.voiceGuest :is(#land, #port, header, main) {
+  display: none;
+}
+dialog.voiceRoom {
+  width: min(94vw, 935px);
+  padding: 18px 22px 21px;
+  --vh-room: var(--call-height, 100dvh);
+  max-height: calc(var(--vh-room) - 30px);
+  color: #47341f;
+}
+.voiceRoom [hidden] {
+  display: none !important;
+}
+.voiceRoom .sectionTitle {
+  margin: 0;
+  padding-bottom: 11px;
+}
+.voiceRoom h2,
+.callGlyph,
+.callTop,
+.callBar,
+.callTabs,
+.callControls,
+.callPlace,
+.callOnline,
+.callTimer,
+.campTag,
+.callComposer,
+.callRow,
+.crewSwitch,
+.callMembers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.voiceRoom h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.voiceRoom h2 svg {
+  color: #138073;
+}
+.voiceRoom button {
+  touch-action: manipulation;
+}
+.callWait {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.callLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: 16px;
+  height: clamp(421px, calc(var(--vh-room) - 125px), 498px);
+}
+.callTop,
+.callBar {
+  grid-column: 1/-1;
+}
+.callTop {
+  height: 43px;
+  justify-content: space-between;
+}
+.callTop b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 17px;
+}
+.callTimer {
+  font-size: 14px;
+  color: #17614f;
+  gap: 6px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+.callTimer:before,
+.callOnline i {
+  content: '';
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: #22b777;
+  box-shadow: 0 0 0 3px #53bc7726;
+}
+.callStage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  min-height: 0;
+}
+.campStage {
+  container-type: size;
+  isolation: isolate;
+  position: relative;
+  border: 2px solid #735231;
+  border-radius: 19px;
+  overflow: hidden;
+  background: #173e47;
+  box-shadow:
+    0 2px #c28c4c,
+    0 3px 0 2px #ffedbf;
+}
+.campBackdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.callPlace,
+.callOnline {
+  position: absolute;
+  top: 10px;
+  color: #fff6d3;
+  border-radius: 20px;
+  line-height: 1.3;
+  font-weight: 850;
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #112931cd;
+  border: 1px solid #fff0af67;
+  gap: 5px;
+}
+.callPlace {
+  left: 10px;
+}
+.callPlace svg {
+  color: #ffbb4c;
+}
+.callOnline {
+  right: 10px;
+  gap: 7px;
+}
+.callOnline i {
+  background: #65efad;
+}
+.campSeat,
+.campSeat:hover,
+.campSeat:active {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  transform: translate(-50%, -72%);
+  align-items: center;
+  gap: 0;
+  justify-content: flex-end;
+  background: transparent;
+  color: #fff;
+  min-width: 0;
+  border: none;
+  box-shadow: none;
+  --doll: min(23cqw, 39cqh);
+}
+.many .campSeat {
+  --doll: min(16cqw, 27cqh);
+}
+.crowd .campSeat {
+  --doll: min(15cqw, 23cqh);
+}
+.campBody {
+  position: relative;
+  display: block;
+  width: var(--doll);
+  aspect-ratio: 1;
+}
+.campBody .sprite {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 3px 1px #4f331c80);
+}
+.campBody:before {
+  content: '';
+  position: absolute;
+  bottom: 1%;
+  height: 16%;
+  width: 80%;
+  left: 10%;
+  background: #4a251871;
+  border-radius: 50%;
+}
+.campSeat:not(.present) .sprite {
+  filter: saturate(0.68) brightness(0.86) drop-shadow(0 3px 2px #3928288c);
+}
+.campSeat:hover .sprite,
+.campSeat:focus-visible .sprite {
+  filter: drop-shadow(0 0 5px #ffde82);
+}
+.campBody .callGlyph {
+  position: absolute;
+  top: 0;
+  right: 5%;
+  color: #ffd951;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 1px 2px #5c2f16);
+}
+.campBody .callGlyph svg {
+  fill: #c66f20;
+}
+.campTag {
+  font-size: 13px;
+  font-weight: 850;
+  line-height: 1.25;
+  max-width: 30cqw;
+  border-radius: 20px;
+  gap: 4px;
+  padding: 3px 9px;
+  color: #fffbde;
+  background: #382c26dc;
+  border: 1px solid #efcf91b5;
+  box-shadow: 0 2px #0002;
+}
+.campTag span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.many .campTag {
+  max-width: 21cqw;
+  padding: 2px 5px;
+  font-size: 12px;
+  gap: 2px;
+}
+.campSeat.self .campTag {
+  background: #fff1c4;
+  color: #482e1b;
+  border-color: #af622a;
+}
+.campSeat.speaking .campTag {
+  background: #096651;
+  color: white;
+  border-color: #83ffbb;
+}
+.campSeat.speaking .campBody:before {
+  box-shadow:
+    0 0 0 3px #9affa9,
+    0 0 20px 4px #66ffcd;
+  background: #3af3b3a6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fireTongue,
+  .fireHalo {
+    transform-origin: center bottom;
+    transform-box: fill-box;
+    animation: campFire 1.2s ease-in-out infinite alternate;
+  }
+  .fireHalo {
+    animation-duration: 0.75s;
+  }
+  .campEmber {
+    animation: campSpark 1.7s infinite ease-out;
+  }
+  .campSeat.present .sprite {
+    transform-origin: center bottom;
+    animation: campIdle 3s infinite ease-in-out;
+  }
+  .campSeat.speaking .sprite {
+    animation-duration: 0.65s;
+  }
+}
+@keyframes campFire {
+  0% {
+    transform: scale(0.91, 0.88);
+  }
+  45% {
+    transform: scale(1, 1.04) skewX(5deg);
+  }
+  100% {
+    transform: scale(1.1, 0.83) skewX(-6deg);
+  }
+}
+@keyframes campSpark {
+  to {
+    transform: translate(6px, -35px);
+    opacity: 0;
+  }
+}
+@keyframes campIdle {
+  50% {
+    transform: translateY(-3%) scale(0.99, 1.02);
+  }
+}
+.callControls {
+  gap: 10px;
+  padding: 2px 1px 0;
+}
+.voiceRoom .callControls button {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 6px;
+  font-size: 15px;
+}
+.callStatus {
+  font-size: 13px;
+  font-weight: 700;
+  color: #64543d;
+  text-align: center;
+  padding: 0 4px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.callStatus.warn {
+  color: #9f3720;
+}
+.callPanel {
+  border-radius: 18px;
+  border: 1.5px solid #c9955b;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #fffdf1;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #e4bc81;
+}
+.callTabs {
+  background: #f6e7c4;
+  padding: 5px;
+  gap: 5px;
+  border-bottom: 1px solid #deb981;
+}
+.callTabs button {
+  flex: 1;
+  min-height: 38px;
+  font-size: 15px;
+  gap: 6px;
+  color: #715330;
+}
+.callTabs button[aria-pressed='true'] {
+  background: #fffdf2;
+  box-shadow: 0 2px 4px #62412134;
+  color: #126a56;
+}
+.callTabs b {
+  padding: 1px 5px;
+  font-size: 12px;
+  border-radius: 12px;
+  background: #ab4833;
+  color: white;
+}
+.callChat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.callFeed,
+.callCrew {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 14px;
+  overscroll-behavior: contain;
+}
+.callFeed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background:
+    radial-gradient(#b58f4f17 1px, transparent 1px) 0 0/14px 14px,
+    #fff7df;
+}
+.callEmpty {
+  margin: auto;
+  max-width: 255px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+  color: #796143;
+}
+.callEmpty > span {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: #d9ebce;
+  color: #267260;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 2px #f1f4cf,
+    0 0 0 1px #99b783;
+  margin-bottom: 6px;
+}
+.callEmpty b {
+  color: #30543f;
+  font-size: 18px;
+}
+.callMessage {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+.callMessage .sprite {
+  width: 34px;
+  flex: none;
+}
+.callMessage > div {
+  max-width: 80%;
+}
+.callMessage small {
+  font-size: 12px;
+  color: #745932;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.callMessage p {
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #fffef6;
+  color: #224838;
+  border: 1px solid #e7cf9f;
+  padding: 7px 11px;
+  border-radius: 3px 12px 12px;
+  margin: 2px 0 0;
+  text-align: left;
+}
+.callMessage.mine {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.callMessage.mine p {
+  background: #d8eedb;
+  border-color: #adcdaa;
+  border-radius: 12px 3px 12px 12px;
+}
+.callComposer {
+  flex-direction: row;
+  border-top: 1px solid #ebd2ac;
+  padding: 10px 11px 13px;
+}
+.voiceRoom .callComposer input {
+  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+}
+.voiceRoom .callComposer button {
+  width: 44px;
+  height: 42px;
+  padding: 0;
+}
+.callComposer button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.callCrew > p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #60462b;
+}
+.callRow {
+  padding: 7px 0;
+  border-top: 1px dashed #dec297;
+}
+.crewSwitch {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 4px;
+  font-size: 15px;
+  gap: 6px;
+}
+.crewSwitch .sprite {
+  width: 39px;
+  flex: none;
+}
+.crewSwitch > span:not(.callGlyph) {
+  flex: 1;
+  min-width: 0;
+}
+.crewSwitch b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.crewSwitch small {
+  display: block;
+  color: #527461;
+  font-size: 12px;
+  margin: 0;
+}
+.voiceRoom .crewTab {
+  min-height: 38px;
+  font-size: 13px;
+  gap: 5px;
+  padding: 6px 9px;
+}
+.callBar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+}
+.voiceRoom .callBar button {
+  width: auto;
+  min-height: 41px;
+  padding: 9px 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  flex: none;
+}
+.voiceRoom .callBar .more {
+  margin-right: auto;
+}
+.voiceRoom .callRed,
+.voiceRoom .callRed:hover {
+  color: #fff9dc;
+  background: linear-gradient(#ce6043, #a03929);
+  border: 1px solid #81301c;
+  box-shadow:
+    inset 0 2px 0 #ffbb8a66,
+    0 3px 0 #742f1f;
+  border-radius: 13px;
+}
+.callEnd {
+  max-width: 520px;
+  margin: auto;
+  padding-block: 10px;
+}
+#voiceBasic .thread {
+  max-height: 28dvh;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.callMembers {
+  flex-wrap: wrap;
+}
+@media (max-width: 720px) {
+  dialog.voiceRoom {
+    padding: 12px;
+    width: min(95vw, 470px);
+    max-height: calc(var(--vh-room) - 26px);
+    border-radius: 20px;
+  }
+  .voiceRoom .sectionTitle {
+    padding-bottom: 7px;
+  }
+  .voiceRoom h2 {
+    font-size: 18px;
+  }
+  .callLayout {
+    display: flex;
+    flex-direction: column;
+    height: clamp(430px, calc(var(--vh-room) - 114px), 759px);
+  }
+  .callTop {
+    height: 34px;
+    flex: none;
+  }
+  .callTop b {
+    font-size: 15px;
+  }
+  .callTimer {
+    font-size: 13px;
+  }
+  .callStage {
+    flex: none;
+    gap: 7px;
+    grid-template-rows:
+      clamp(138px, min(57vw, calc(var(--vh-room) * 0.276)), 245px)
+      auto auto;
+    margin-bottom: 8px;
+  }
+  .callPlace,
+  .callOnline {
+    padding: 3px 7px;
+    font-size: 12px;
+    top: 6px;
+  }
+  .callPlace {
+    left: 6px;
+  }
+  .callOnline {
+    right: 6px;
+  }
+  .campStage {
+    border-radius: 14px;
+  }
+  .campTag {
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+  .crowd .campTag {
+    font-size: 11px;
+    padding-block: 0;
+  }
+  .crowd .campBody .callGlyph {
+    right: 0;
+  }
+  .voiceRoom .callControls button {
+    padding-block: 6px;
+    font-size: 14px;
+    min-height: 40px;
+  }
+  .callStatus {
+    font-size: 12px;
+  }
+  .callPanel {
+    flex: 1;
+    min-height: 164px;
+    border-radius: 14px;
+  }
+  .callTabs {
+    padding: 3px;
+  }
+  .callTabs button {
+    min-height: 34px;
+    font-size: 14px;
+  }
+  .callComposer {
+    padding: 7px 8px 9px;
+  }
+  .callCrew,
+  .callFeed {
+    padding: 9px;
+  }
+  .callEmpty {
+    font-size: 13px;
+  }
+  .callEmpty b {
+    font-size: 16px;
+  }
+  .callEmpty > span {
+    display: none;
+  }
+  .callBar {
+    gap: 6px;
+    padding-top: 12px;
+  }
+  .voiceRoom .callBar button {
+    padding: 7px 9px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .voiceRoom .callBar .more {
+    padding-inline: 2px;
+  }
+  .callEnd .callBar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 365px) {
+  .callBar .more svg,
+  .callBar .callRed svg {
+    display: none;
+  }
+  .voiceRoom .callBar button {
+    padding-inline: 6px;
+  }
+  .callRow .sprite {
+    width: 30px;
+  }
+  .voiceRoom .crewTab {
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 545px) and (min-width: 620px) {
+  dialog.voiceRoom {
+    padding: 10px 14px;
+    width: min(95vw, 860px);
+  }
+  .voiceRoom .sectionTitle {
+    padding-bottom: 5px;
+  }
+  .voiceRoom h2 {
+    font-size: 17px;
+  }
+  .callLayout {
+    height: max(233px, calc(var(--vh-room) - 101px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 12px;
+  }
+  .callTop {
+    display: none;
+  }
+  .callStage {
+    gap: 6px;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    margin: 0;
+  }
+  .callStage .callStatus {
+    font-size: 12px;
+  }
+  .callPanel {
+    min-height: 0;
+  }
+  .callBar {
+    padding-top: 9px;
+  }
+  .callBar button,
+  .voiceRoom .callControls button {
+    font-size: 13px;
+    min-height: 35px;
+    padding: 5px 8px;
+  }
+  .callTabs {
+    padding: 3px;
+  }
+  .callTabs button {
+    min-height: 32px;
+  }
+  .callComposer {
+    padding: 5px 9px 8px;
+  }
+  .callFeed {
+    padding: 6px;
+  }
+  .callEmpty > span {
+    display: none;
+  }
+  .callPlace,
+  .callOnline {
+    top: 4px;
+    padding: 1px 6px;
+    font-size: 12px;
+  }
+  .callStatus:not(.warn) {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  dialog.voiceRoom[data-small-view]:has(.callComposer:focus-within) {
+    top: var(--call-offset, 0px);
+    bottom: auto;
+    margin-block: 10px;
+  }
+  .voiceRoom[data-small-view]:has(.callComposer:focus-within) .callLayout {
+    height: max(220px, calc(var(--vh-room) - 109px));
+    display: flex;
+  }
+  .voiceRoom[data-small-view]:has(.callComposer:focus-within)
+    :is(.callTop, .campStage, .callStatus:not(.warn), .callBar) {
+    display: none;
+  }
+  .voiceRoom[data-small-view]:has(.callComposer:focus-within) .callStage {
+    display: block;
+    margin: 8px 0 12px;
+  }
+  .voiceRoom[data-small-view]:has(.callComposer:focus-within) .callPanel {
+    min-height: 130px;
+  }
+}
+
+@media (max-width: 380px) {
+  .voiceRoom .callControls button {
+    font-size: 13px;
+    gap: 4px;
+    padding-inline: 3px;
+    white-space: nowrap;
+  }
+  .voiceRoom .callControls button svg {
+    width: 16px;
+  }
+  .callStatus {
+    font-size: 12px;
+  }
+  .callStage {
+    gap: 6px;
+  }
+  .callCrew > p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 720px) and (max-height: 690px) and (orientation: portrait) {
+  .callTop {
+    height: 29px;
+  }
+  .callStage {
+    grid-template-rows: clamp(118px, 23dvh, 156px) auto auto;
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .callStatus:not(.warn) {
+    display: none;
+  }
+  .callPanel {
+    min-height: 137px;
+  }
+  .callEmpty {
+    line-height: 1.2;
+    gap: 3px;
+  }
+  .callEmpty b {
+    font-size: 14px;
+  }
+  .callComposer {
+    padding: 6px 8px 9px;
+  }
+  .callFeed {
+    padding: 6px 10px;
+  }
+  .callBar {
+    padding-top: 9px;
+  }
+  .callTabs button {
+    min-height: 32px;
+  }
+  .callStatus.warn {
+    font-size: 12px;
+  }
+  .callStage:has(.warn) {
+    grid-template-rows: 100px auto auto;
+  }
+  .voiceRoom .callBar button {
+    min-height: 36px;
+  }
+}
+@media (max-width: 359px) and (max-height: 605px) {
+  .voiceRoom .callControls button svg {
+    display: none;
+  }
+  .callEmpty b {
+    display: none;
+  }
+  .campTag {
+    font-size: 11px;
+  }
+}
+
+.campStage.trio .campSeat:last-child {
+  --doll: min(20cqw, 31cqh);
+}
+@media (max-height: 645px) {
+  .campStage.trio .campSeat:last-child {
+    --doll: min(18cqw, 27cqh);
+    transform: translate(-50%, -79%);
+  }
+}

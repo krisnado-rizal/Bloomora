@@ -1,0 +1,292 @@
+/* Story and ship assembly */
+dialog.voyage[open] {
+  --unit: min(9.6154vw, 7.2727dvh);
+  --boat: 54%;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  padding: clamp(16px, 3vw, 42px);
+}
+.filmShade,
+.curtain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.filmShade {
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #09263966,
+    transparent 21%,
+    transparent 54%,
+    #03213463 72%,
+    #062238ed 100%
+  );
+}
+.curtain {
+  background: #0a2634;
+  z-index: -2;
+}
+.filmTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.filmTop h2 {
+  font-size: 20px;
+  color: #fff;
+  letter-spacing: -0.5px;
+  text-shadow: 0 1px 6px #11333f55;
+}
+.filmTop h2 svg {
+  color: #fff;
+}
+.filmControl,
+.filmControl:hover {
+  height: 42px;
+  min-width: 42px;
+  border-radius: 30px;
+  background: #0c3649ab;
+  color: white;
+  font-size: 14px;
+  backdrop-filter: blur(6px);
+}
+.filmControl.skipFilm {
+  padding: 0 15px;
+}
+.filmControl:hover {
+  background: #0c3649ed;
+}
+.voyage :focus-visible {
+  outline-color: white;
+}
+.caption {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  text-align: center;
+  width: min(94%, 730px);
+  text-shadow: 0 2px 7px #041d29aa;
+  margin: 0 auto clamp(18px, 5.6dvh, 64px);
+}
+.caption p {
+  margin: 0;
+  color: white;
+  font-weight: 750;
+  line-height: 1.42;
+  text-wrap: balance;
+  font-size: clamp(19px, 2.1vw, 30px);
+}
+.speaker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 auto 10px;
+  color: #ffeab1;
+  font-size: 17px;
+  font-weight: 850;
+}
+.speaker .avatar {
+  box-shadow: 0 0 0 2px #fffa;
+}
+.spoken {
+  animation: appear 0.35s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.caption h3 {
+  margin: 0;
+  display: block;
+  font-size: clamp(25px, 3vw, 42px);
+  line-height: 1.14;
+  letter-spacing: -0.8px;
+  text-wrap: balance;
+}
+.caption h3 + p {
+  font-size: clamp(15px, 1.35vw, 19px);
+  max-width: 540px;
+  color: #eefaf9;
+  font-weight: 650;
+}
+.returnHome,
+.returnHome:hover {
+  background: #f5fff9;
+  color: #175a4d;
+  padding: 13px 22px;
+  border-radius: 40px;
+  margin-top: 13px;
+}
+.returnHome:hover {
+  background: #cbfbea;
+}
+.repairs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fixPin,
+.fixPin:hover {
+  position: absolute;
+  translate: -50% -50%;
+  pointer-events: auto;
+  background: #fffbe9;
+  color: #115654;
+  box-shadow:
+    0 0 0 5px #ffffff50,
+    0 4px 15px #072b3d55;
+  border-radius: 50%;
+  width: 49px;
+  height: 49px;
+  font-size: 14px;
+}
+.fixPin:hover {
+  background: #ccffea;
+}
+.fixPin span {
+  position: absolute;
+  top: calc(100% + 10px);
+  padding: 4px 11px;
+  border-radius: 18px;
+  background: #103c47de;
+  color: white;
+  white-space: nowrap;
+}
+.fixPin:disabled {
+  pointer-events: none;
+  opacity: 1;
+  animation: installed 0.9s both;
+  color: white;
+  background: #137761;
+}
+@keyframes installed {
+  to {
+    opacity: 0;
+    scale: 0.83;
+  }
+}
+.fixPin.pin0 {
+  left: calc(50% + 1.54 * var(--unit));
+  top: calc(var(--boat) + 0.12 * var(--unit));
+}
+.fixPin.pin1 {
+  left: calc(50% - 2.7 * var(--unit));
+  top: calc(var(--boat) - 1.46 * var(--unit));
+}
+.fixPin.pin2 {
+  left: 50%;
+  top: calc(var(--boat) - 3.52 * var(--unit));
+}
+@media (orientation: portrait) {
+  dialog.voyage[open] {
+    --boat: 49.5%;
+  }
+}
+@media (max-width: 650px) {
+  .filmTop h2 {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .filmTools {
+    gap: 6px;
+  }
+  .filmControl,
+  .filmControl:hover {
+    min-width: 36px;
+    height: 36px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .filmControl.skipFilm {
+    padding: 0 9px;
+  }
+  .filmControl svg {
+    width: 17px;
+  }
+  .fixPin,
+  .fixPin:hover {
+    width: 43px;
+    height: 43px;
+    font-size: 12px;
+  }
+  .caption {
+    width: 100%;
+    margin-bottom: 6dvh;
+  }
+  .caption h3 {
+    font-size: 26px;
+  }
+  .caption p {
+    font-size: 19px;
+  }
+}
+@media (max-width: 360px) {
+  .filmTop h2 {
+    font-size: 0;
+  }
+}
+@media (max-height: 560px) {
+  dialog.voyage[open] {
+    padding: 12px 18px;
+  }
+  .filmControl,
+  .filmControl:hover {
+    height: 36px;
+    min-width: 36px;
+  }
+  .caption {
+    margin-bottom: 1dvh;
+    gap: 4px;
+  }
+  .caption p {
+    font-size: 16px;
+  }
+  .caption h3 {
+    font-size: 22px;
+  }
+  .caption h3 + p {
+    font-size: 13px;
+    max-width: 95vw;
+  }
+  .speaker {
+    font-size: 14px;
+    margin-bottom: 3px;
+  }
+  .speaker .avatar {
+    width: 22px !important;
+  }
+  .returnHome,
+  .returnHome:hover {
+    padding: 7px 16px;
+    margin-top: 4px;
+    font-size: 13px;
+  }
+  .fixPin,
+  .fixPin:hover {
+    width: 35px;
+    height: 35px;
+    font-size: 11px;
+  }
+  .fixPin span {
+    top: calc(100% + 6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .fixPin:disabled {
+    opacity: 0;
+  }
+}

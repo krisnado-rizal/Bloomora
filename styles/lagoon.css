@@ -1,0 +1,174 @@
+/* The video fills the desktop. Only portrait phones have a painted extension. */
+.lagoon {
+  display: none;
+}
+
+@media (max-width: 780px) and (orientation: portrait) {
+  #port.at-title {
+    --harbor-height: min(61dvh, 105vw);
+    --reef-width: 100vw;
+    padding: 0;
+    background: #168caa;
+  }
+  #port.at-title #opening {
+    height: var(--harbor-height);
+    /* Let the last ripples of the video show through to the painted sea. */
+    -webkit-mask-image: linear-gradient(#000 77%, transparent 100%);
+    mask-image: linear-gradient(#000 77%, transparent 100%);
+  }
+  #port.at-title::after {
+    content: none;
+  }
+  #port.at-title .manifest {
+    align-content: start;
+    min-height: 100dvh;
+    padding-bottom: max(
+      calc(var(--reef-width) * 0.22),
+      env(safe-area-inset-bottom)
+    );
+  }
+  .lagoon {
+    display: block;
+    position: absolute;
+    inset: calc(var(--harbor-height) * 0.75) 0 0;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 45% 59%, #3edac535, transparent 64%),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        #168caa00 8%,
+        #168caa 34%,
+        #10899f 54%,
+        #08728a 81%,
+        #07546a 100%
+      );
+  }
+  .lagoon svg {
+    display: block;
+    position: absolute;
+    max-width: none;
+    overflow: visible;
+    flex: none;
+  }
+  .seaLight {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .reefScene {
+    width: var(--reef-width);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -1px;
+    height: auto;
+  }
+  .reefSwim {
+    animation: reefDrift 9s ease-in-out infinite alternate;
+  }
+  .reefDuo {
+    animation-duration: 11s;
+    animation-delay: -6s;
+  }
+  .reefTail {
+    transform-origin: 16px 17px;
+    animation: finFlutter 0.63s ease-in-out infinite alternate;
+  }
+  .reefDuo .reefTail {
+    animation-duration: 0.49s;
+  }
+  .farShoal {
+    opacity: 0.22;
+    animation: schoolSwim 16s ease-in-out infinite alternate;
+  }
+  .farShoal.reverse {
+    animation-delay: -9s;
+    animation-duration: 13s;
+    opacity: 0.98;
+  }
+  .currentGlints {
+    animation: waterFlicker 6s ease-in-out infinite alternate;
+  }
+  .reefSparkles {
+    animation: sunFlash 3.4s ease-in-out infinite alternate;
+  }
+  .reefBubbles {
+    animation: floatBubbles 6s linear -1.8s infinite;
+  }
+  #port[data-still] .lagoon * {
+    animation-play-state: paused;
+  }
+}
+@keyframes reefDrift {
+  0% {
+    transform: translate(-9px, 4px);
+  }
+  33% {
+    transform: translate(7px, -2px);
+  }
+  70% {
+    transform: translate(24px, 4px);
+  }
+  100% {
+    transform: translate(41px, -2px);
+  }
+}
+@keyframes finFlutter {
+  from {
+    transform: scaleX(0.6) rotate(-7deg);
+  }
+  to {
+    transform: scaleX(1.06) rotate(6deg);
+  }
+}
+@keyframes schoolSwim {
+  0% {
+    transform: translate(-25px, -4px);
+  }
+  100% {
+    transform: translate(58px, 6px);
+  }
+}
+@keyframes waterFlicker {
+  from {
+    transform: translateX(-5px);
+    opacity: 0.63;
+  }
+  to {
+    transform: translateX(7px);
+    opacity: 1;
+  }
+}
+@keyframes sunFlash {
+  from {
+    opacity: 0.22;
+  }
+  to {
+    opacity: 0.74;
+  }
+}
+@keyframes floatBubbles {
+  0% {
+    opacity: 0;
+    transform: translate(0, 15px);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  60% {
+    opacity: 0.65;
+    transform: translate(4px, -17px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-2px, -40px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lagoon * {
+    animation: none !important;
+  }
+}

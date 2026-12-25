@@ -1,0 +1,758 @@
+#port {
+  background: #178caa;
+  padding-right: clamp(44px, 7.6vw, 155px);
+}
+#opening {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 26% 50%;
+  z-index: -2;
+  pointer-events: none;
+}
+#port:after {
+  content: '';
+  inset: 0;
+  z-index: -1;
+  position: fixed;
+  pointer-events: none;
+  background:
+    linear-gradient(95deg, transparent 42%, #08475824 85%),
+    linear-gradient(0deg, #0540643b, transparent 22%);
+}
+#port.at-title .manifest {
+  width: 42vw;
+  display: grid;
+  justify-items: center;
+}
+#port.at-title .masthead h1 {
+  font-size: clamp(80px, 8vw, 150px);
+  letter-spacing: -0.062em;
+}
+#port.at-title .pennon {
+  font-size: clamp(14px, 1.2vw, 21px);
+}
+#port.at-title .masthead {
+  margin: 0 0 clamp(38px, 6vh, 68px);
+}
+.titleActions {
+  display: grid;
+  justify-items: center;
+  gap: 15px;
+  width: min(335px, 95%);
+}
+.titleActions button {
+  font-size: 18px;
+  min-height: 54px;
+  gap: 10px;
+  box-shadow:
+    0 4px 0 #6e3d1c,
+    inset 0 2px 2px #fffbe2,
+    0 8px 12px #35311c36;
+}
+.titleActions .castOff {
+  font-size: 20px;
+  background: var(--stamp);
+  border: 2px solid #154b42;
+  box-shadow:
+    var(--cta),
+    0 0 0 4px #ffe39b,
+    0 3px 0 5px #824827;
+}
+.titleActions .resumeCrew,
+.portHelp,
+.portHelp:hover {
+  background: var(--chart);
+  border: 2px solid #915934;
+  color: #553719;
+  border-radius: 16px;
+  font-weight: 900;
+  width: 100%;
+  margin: 2px auto;
+}
+.titleActions .portHelp {
+  font-size: 16px;
+  min-height: 43px;
+  width: max-content;
+  padding: 8px 22px;
+}
+.titleActions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  text-decoration: none;
+}
+.rewards > div,
+.shipStrip {
+  grid-template-columns: repeat(var(--sections, 3), minmax(0, 1fr));
+}
+.dockSketch small {
+  display: block;
+}
+@media (min-width: 781px) and (max-aspect-ratio: 3/2) {
+  #port {
+    padding-right: 4vw;
+  }
+  #opening {
+    object-position: 15% 50%;
+  }
+  #port.at-title .masthead h1 {
+    font-size: 8vw;
+  }
+  #port .manifest:not(.at-title .manifest) {
+    width: min(442px, 45vw);
+  }
+}
+@media (min-width: 781px) and (max-height: 775px) {
+  #port .portTools {
+    left: 18px;
+    right: auto;
+    top: 17px;
+  }
+  .book .steps {
+    margin-bottom: 7px;
+  }
+  .book p {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 780px) {
+  #port {
+    padding: 0 0 40px;
+  }
+  #opening {
+    position: absolute;
+    height: min(61dvh, 105vw);
+    object-position: 4% center;
+  }
+  #port:after {
+    position: absolute;
+    background: linear-gradient(transparent 81%, #178caa 100%);
+    height: min(61dvh, 105vw);
+  }
+  #port .manifest {
+    padding-top: clamp(77px, calc(100dvh - 610px), 28dvh);
+  }
+  #port.at-title .manifest {
+    width: 100%;
+    padding-top: min(48dvh, 85vw);
+  }
+  #port.at-title .masthead h1 {
+    font-size: clamp(52px, 16vw, 90px);
+  }
+  #port.at-title .masthead {
+    margin-bottom: clamp(24px, 4.8dvh, 35px);
+  }
+  .titleActions {
+    width: min(78vw, 300px);
+    gap: 12px;
+  }
+  .titleActions button {
+    min-height: 47px;
+  }
+  .titleActions .castOff {
+    font-size: 17px;
+  }
+  .book .steps {
+    gap: 6px;
+  }
+  .book .steps span {
+    padding: 6px 7px;
+  }
+  .nameLine .green svg {
+    display: none;
+  }
+  .book .nameLine input {
+    padding: 11px 9px;
+  }
+  .book .nameLine {
+    gap: 6px;
+  }
+  #port .portTools {
+    left: auto;
+    right: 11px;
+    top: 11px;
+    position: absolute;
+  }
+  .bookFoot small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 780px) and (orientation: landscape) {
+  #port {
+    display: flex;
+    padding: 25px 3vw;
+    justify-content: end;
+    align-items: safe center;
+  }
+  #port #opening {
+    height: 100%;
+    position: fixed;
+    object-position: 28%;
+  }
+  #port:after {
+    background: none;
+  }
+  #port .manifest,
+  #port.at-title .manifest {
+    width: 49vw;
+    padding-top: 0;
+    margin: 0;
+  }
+  #port.at-title .masthead h1 {
+    font-size: 9vw;
+  }
+  #port .portTools {
+    left: 14px;
+    right: auto;
+  }
+  .titleActions {
+    width: 90%;
+  }
+  .book {
+    padding-inline: 14px;
+  }
+}
+
+@media (max-width: 780px) and (orientation: portrait) {
+  #port:not(.at-title) #opening {
+    height: min(49dvh, 80vw);
+  }
+  #port:not(.at-title):after {
+    height: min(49dvh, 80vw);
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  #opening {
+    object-position: center 31%;
+  }
+}
+
+.portLinks,
+.hubFoot,
+.sfSpread,
+.playerLine,
+.facePair,
+.replyRow,
+.roomTitle,
+.pilotPicker,
+.readyHint,
+.hubStatus,
+.tagName small,
+.friendHub h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.portLinks,
+.pilotPicker,
+.facePair,
+.readyHint,
+.hubStatus,
+.friendHub h2 {
+  justify-content: center;
+}
+.portLinks .portHelp {
+  font-size: 15px;
+  padding: 8px 18px;
+  min-height: 41px;
+}
+.portLinks .portHelp:first-child:not(:only-child) {
+  background: linear-gradient(#fff6c6, #ffd184);
+}
+#port.at-hub .manifest,
+#port.at-signup .manifest {
+  width: clamp(431px, 36vw, 514px);
+}
+#port .book {
+  padding: 22px clamp(20px, 2vw, 31px) 16px;
+}
+.friendHub {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  line-height: 1.35;
+  text-align: center;
+  color: #523920;
+  font-weight: 700;
+}
+.friendHub > *,
+.friendHub form {
+  min-width: 0;
+}
+.friendHub h2 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -1px;
+  color: #44311e;
+}
+.friendHub h2 svg {
+  color: #157163;
+}
+.friendHub p {
+  margin: 0;
+  font-size: 15px;
+}
+.friendHub label {
+  font-size: 15px;
+  text-align: left;
+  font-weight: 850;
+}
+.friendHub .castOff {
+  margin-block: 3px;
+  min-height: 48px;
+}
+.hubFoot,
+.sfSpread,
+.roomTitle {
+  justify-content: space-between;
+}
+.hubFoot {
+  border-top: 1px dashed #c49652;
+  padding-top: 6px;
+  margin-top: 1px;
+}
+.hubFoot small,
+.letter > small {
+  color: #705334;
+  font-size: 13px;
+}
+.friendHub .subNav,
+.friendHub .socialDots {
+  font-size: 14px;
+  gap: 5px;
+  min-height: 35px;
+  color: #176654;
+  padding: 3px;
+  font-weight: 900;
+}
+.friendHub .subNav:hover,
+.friendHub .socialDots:hover {
+  background: #efdfb8;
+  color: #6d3d15;
+}
+.friendHub .destructive,
+.roomTitle .subNav {
+  color: #993c24;
+}
+.friendHub .socialDots {
+  width: 36px;
+}
+.playerLine {
+  flex-shrink: 0;
+  width: 100%;
+  background: #fffdf0;
+  border: 1px solid #dfc189;
+  border-radius: 14px;
+  padding: 9px;
+  box-shadow: 0 2px 0 #d5b483;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.playerLine.pilot {
+  background: linear-gradient(100deg, #084f4c, #147e72);
+  border-radius: 18px;
+  padding: 9px 12px;
+  color: #fff6cf;
+  position: relative;
+  box-shadow:
+    inset 0 2px 2px #7ff7ce42,
+    0 2px 0 #063e37;
+  border: 1px solid #0b5b53;
+}
+.pilot:before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 14px;
+  border: 1px dashed #fcffdb40;
+  pointer-events: none;
+}
+.pilot .avatar,
+.facePair .avatar {
+  outline: 2px solid #ffd790;
+  box-shadow: 0 3px 5px #07312b66;
+}
+.tagName {
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tagName b,
+.roomTitle strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 950;
+}
+.tagName small {
+  gap: 4px;
+  margin-top: 1px;
+  color: #72512e;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.friendHub .mini {
+  padding: 8px 12px;
+  font-size: 14px;
+  gap: 6px;
+  font-weight: 900;
+  min-height: 37px;
+  overflow-wrap: anywhere;
+}
+.friendHub .mini.soft {
+  background: linear-gradient(#fff8da, #ffdf9a);
+  border: 1px solid #b37430;
+  box-shadow:
+    inset 0 2px #fff8eb,
+    0 2px #884714;
+  color: #604121;
+}
+.friendHub .mini.soft:hover {
+  background: #ffebb4;
+  transform: translateY(-1px);
+}
+.hubSteps {
+  display: flex;
+  gap: 4px;
+  background: #eddbb4;
+  border: 1px solid #d7b073;
+  border-radius: 14px;
+  box-shadow: inset 0 2px 3px #b88d4a57;
+  padding: 4px;
+}
+.hubSteps button {
+  flex: auto;
+  min-height: 36px;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #694726;
+  border-radius: 10px;
+}
+.hubSteps button:hover {
+  background: #fff1d4;
+}
+.hubSteps button.tabOn {
+  color: #095d51;
+  background: linear-gradient(#fffef4, #fff5d1);
+  box-shadow:
+    0 2px 0 #ac783c,
+    inset 0 2px white;
+}
+.mailCount {
+  font-size: 12px;
+  min-width: 19px;
+  background: #b83a1a;
+  line-height: 19px;
+  color: white;
+  border-radius: 99px;
+  padding: 0 4px;
+  text-shadow: none;
+}
+.portHint,
+.readyHint {
+  color: #705337;
+  font-size: 14px;
+  line-height: 1.38;
+}
+.readyHint {
+  background: #f0e2c1;
+  border-radius: 12px;
+  min-height: 39px;
+  padding: 8px;
+}
+.hubStatus:not(:empty) {
+  color: #0a614e;
+  background: #e3f5d2;
+  font-size: 14px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  padding: 9px 11px;
+}
+.hubStatus:empty,
+.hits:empty,
+.portList:empty {
+  display: none;
+}
+.friendHub .friendSearch {
+  gap: 6px;
+}
+.lookup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.lookup svg {
+  position: absolute;
+  left: 13px;
+  pointer-events: none;
+  color: #866338;
+}
+.friendHub .lookup input {
+  padding-left: 38px;
+  font-size: 16px;
+}
+.portList {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: clamp(145px, 27dvh, 290px);
+  padding: 4px;
+  margin: -4px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bf8c4c #fff6de;
+}
+.playerLine.isPal {
+  background: #f5fbe9;
+  border-color: #b7cf98;
+  box-shadow: 0 2px #9bb481;
+}
+.isPal small,
+.playerLine small:has(svg) {
+  color: #146955;
+}
+.pilot .tagName small {
+  color: #ddf4e3;
+  letter-spacing: 0.3px;
+}
+.awaitReply,
+.newSailor {
+  padding: 10px 12px 13px;
+  border: 1px solid #d9b478;
+  border-radius: 16px;
+  background: #f9e9c5;
+  box-shadow: inset 0 1px 2px #c793513b;
+}
+.awaitReply .playerLine,
+.newSailor .playerLine {
+  border: none;
+  box-shadow: none;
+  background: none;
+  padding: 0;
+}
+.awaitReply small:has(svg) {
+  color: #915115;
+}
+.friendHub .quickRead {
+  width: 100%;
+  margin-top: 8px;
+  min-height: 40px;
+}
+.hits {
+  display: grid;
+  gap: 10px;
+}
+.replyRow > * {
+  flex: 1;
+}
+.replyRow .green {
+  flex: 1.55;
+}
+.letter {
+  gap: 16px;
+}
+.letter p {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  font-size: 16px;
+  color: #61432b;
+}
+.facePair {
+  gap: 15px;
+  margin: 7px 0 0;
+  color: var(--green);
+}
+.pilotPicker {
+  margin: 4px 0 10px;
+  gap: 23px;
+}
+.pilotFace {
+  position: relative;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(#ffe4a0, #e69c47);
+  border: 2px solid #955123;
+  box-shadow: 0 3px #87532b;
+}
+.pilotFace svg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #0a7165;
+  color: white;
+  border-radius: 50%;
+  padding: 6px;
+  width: 28px;
+  height: 28px;
+  outline: 2px solid #ffe291;
+}
+.roomTitle {
+  padding: 2px 0;
+  border-bottom: 1px dashed #caa468;
+  color: #68411c;
+}
+.roomTitle strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.sfSpread {
+  margin-block: -4px;
+  font-size: 14px;
+}
+.sfSpread + .portHint {
+  text-align: left;
+  margin-top: -7px;
+}
+.roomPlan {
+  text-align: left;
+  display: block;
+}
+.friendHub .roomPlan small {
+  font-size: 13px;
+}
+@media (min-width: 781px) and (max-height: 850px) {
+  #port:not(.at-title) .portTools {
+    left: 18px;
+    right: auto;
+    top: 15px;
+  }
+}
+@media (max-width: 940px) and (min-width: 781px) {
+  #port.at-hub .manifest,
+  #port.at-signup .manifest {
+    width: 46vw;
+  }
+}
+@media (max-width: 780px) {
+  #port.at-hub .manifest,
+  #port.at-signup .manifest {
+    width: min(455px, 91vw);
+    padding-top: clamp(73px, calc(100dvh - 684px), 26dvh);
+  }
+  #port.at-signup .manifest {
+    padding-top: clamp(82px, calc(100dvh - 535px), 33dvh);
+  }
+  .portLinks .portHelp {
+    font-size: 13px;
+    min-height: 39px;
+    padding: 7px 13px;
+    gap: 6px;
+  }
+  .friendHub {
+    gap: 10px;
+  }
+  .friendHub h2 {
+    font-size: 24px;
+  }
+  .friendHub .castOff {
+    font-size: 16px;
+    min-height: 45px;
+  }
+  .friendHub .mini,
+  .friendHub .subNav {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .hubFoot .subNav {
+    padding-left: 0;
+  }
+  .hubFoot small,
+  .tagName small {
+    font-size: 12px;
+  }
+  .tagName b {
+    font-size: 15px;
+  }
+  .friendHub .portHint,
+  .readyHint,
+  .hubStatus:not(:empty) {
+    font-size: 13px;
+  }
+  .hubSteps button {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .playerLine {
+    padding: 7px;
+    gap: 7px;
+  }
+  .friendHub .pilot {
+    padding: 8px 10px;
+  }
+  .invitePanel {
+    padding: 18px;
+  }
+  #port .book {
+    padding: 22px 17px 12px;
+  }
+  .portList {
+    max-height: clamp(134px, 24dvh, 215px);
+  }
+}
+@media (max-width: 370px) {
+  .friendHub .pilot .mini svg,
+  .friendHub .hubSteps svg,
+  .playerLine .mini svg {
+    display: none;
+  }
+  .friendHub .subNav,
+  .sfSpread {
+    font-size: 12px;
+  }
+  .hubFoot small {
+    font-size: 11px;
+  }
+  .friendHub .castOff:before,
+  .friendHub .castOff:after {
+    content: none;
+  }
+}
+@media (max-height: 720px) and (min-width: 781px) {
+  .friendHub {
+    gap: 8px;
+  }
+  .portList {
+    max-height: 145px;
+  }
+  #port .book {
+    padding-top: 17px;
+  }
+  .friendHub h2 {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .friendHub .awaitReply,
+  .friendHub .isPal,
+  .friendHub.letter {
+    animation: unfold 0.25s ease-out;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0.3;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@media (max-width: 420px) {
+  .hubSteps button:last-child svg {
+    display: none;
+  }
+  .hubSteps button {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .friendHub .mailCount {
+    min-width: 16px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+}

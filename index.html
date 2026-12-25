@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#40bec9" />
+    <meta
+      name="description"
+      content="Jelajahi pulau Bloomora bersama tim. Bagi misi, tinjau hasil kerja, rakit kembali kapal, dan berlayar pulang."
+    />
+    <title>Bloomora · Layar Pulang</title>
+    <link rel="icon" href="assets/images/logo.svg" />
+    <link
+      rel="preload"
+      href="assets/fonts/nunito.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/game.css" />
+    <link rel="stylesheet" href="styles/team.css" />
+    <link rel="stylesheet" href="styles/scenes.css" />
+    <link rel="stylesheet" href="styles/hud.css" />
+    <link rel="stylesheet" href="styles/story.css" />
+    <link rel="stylesheet" href="styles/harbor.css" />
+    <link rel="stylesheet" href="styles/theme.css" />
+    <link rel="stylesheet" href="styles/missions.css" />
+    <link rel="stylesheet" href="styles/crew.css" />
+    <link rel="stylesheet" href="styles/voice.css" />
+    <link rel="stylesheet" href="styles/responsive.css" />
+    <link rel="stylesheet" href="styles/lagoon.css" />
+  </head>
+  <body class="harbour">
+    <div id="root"></div>
+    <script defer src="src/ui/react.js"></script>
+
+    <!-- Data, bahasa, dan komponen bersama -->
+    <script defer src="src/core/state.js"></script>
+    <script defer src="src/core/locale.js"></script>
+    <script defer src="src/ui/icons.js"></script>
+    <script defer src="src/ui/components.js"></script>
+    <script defer src="src/core/navigation.js"></script>
+
+    <!-- Tim, ruang suara, dan ringkasan -->
+    <script defer src="src/team/voice.js"></script>
+    <script defer src="src/team/channel.js"></script>
+    <script defer src="src/team/session.js"></script>
+    <script defer src="src/team/members.js"></script>
+    <script defer src="src/team/meetings.js"></script>
+    <script defer src="src/team/activity.js"></script>
+
+    <!-- Misi dan penilaian -->
+    <script defer src="src/missions/assignment.js"></script>
+    <script defer src="src/missions/deadlines.js"></script>
+    <script defer src="src/missions/board.js"></script>
+    <script defer src="src/missions/attachments.js"></script>
+    <script defer src="src/missions/reports.js"></script>
+    <script defer src="src/missions/delivery.js"></script>
+
+    <!-- Pulau, perbaikan kapal, dan cerita -->
+    <script defer src="src/game/island.js"></script>
+    <script defer src="src/game/shipyard.js"></script>
+    <script defer src="src/game/challenges.js"></script>
+    <script defer src="src/game/construction.js"></script>
+    <script defer src="src/game/dialogues.js"></script>
+    <script defer src="src/game/story.js"></script>
+
+    <!-- Profil, pertemanan, dan ruang -->
+    <script defer src="src/crew/social.js"></script>
+    <script defer src="src/crew/Lagoon.js"></script>
+    <script defer src="src/crew/harbor.js"></script>
+    <script defer src="src/crew/friends.js"></script>
+    <script defer src="src/crew/room.js"></script>
+    <script defer src="src/crew/inbox.js"></script>
+    <script defer src="src/crew/actions.js"></script>
+
+    <!-- Model 3D dan mesin gambar -->
+    <script defer src="src/game/models/nature.js"></script>
+    <script defer src="src/game/models/buildings.js"></script>
+    <script defer src="src/game/models/characters.js"></script>
+    <script defer src="src/game/models/ship.js"></script>
+    <script defer src="src/game/world.js"></script>
+
+    <!-- Antarmuka dan input -->
+    <script defer src="src/ui/hud.js"></script>
+    <script defer src="src/ui/settings.js"></script>
+    <script defer src="src/core/events.js"></script>
+    <script defer src="src/core/audio.js"></script>
+
+    <!-- Mulai setelah semua fitur tersedia -->
+    <script defer src="src/main.js"></script>
+  </body>
+</html>
